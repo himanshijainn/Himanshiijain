@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
+<link rel="apple-touch-icon" href="favicon-180.png">
+<title>Himanshi Jain Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Courier+Prime&family=Inter:wght@400;500;600&family=Nothing+You+Could+Do&family=Plus+Jakarta+Sans:wght@700;800&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm, personal designer portfolio: playful, but the work leads
+   IDEA a designer's desk of floating UI pieces; her old Google-style site lends four friendly colours
+   PICTURE a coloured panel of floating UI cards (metric, components, search) from her real work
+   COLOUR warm paper ground with a dot grid, near-black ink; blue, yellow, coral, mint, pink, lilac card fields
+   TYPE Plus Jakarta Sans 800 headlines, Inter text, Caveat for the handwritten greeting
+   LAYOUT laptop: intro left, UI panel right, then a 3-column project grid; phone: one column, panel after the intro */
+:root{color-scheme:light;--bg:#fcf8f3;--ink:#0f1a38;--mute:#4b5468;--card:#ffffff;--line:#ece4d4;--blue:#b0e0e6;--yel:#ffe18f;--red:#ffcbbf;--grn:#c3ecd1;--pink:#f9c9dc;--lav:#dfd7ff;--acc:#b0e0e6;--dot:#e3dac8}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+html{background:#fcf8f3}
+body{margin:0;background:#fcf8f3;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img,svg{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.dots{background-image:radial-gradient(var(--dot) 1.4px,transparent 1.8px);background-size:28px 28px}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,56px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:800}
+h3{font-size:clamp(22px,2.2vw,28px);font-weight:700}
+p{margin:0}
+.mute{color:var(--mute)}
+.hand{font-family:Caveat,cursive;font-size:clamp(26px,3vw,36px);line-height:1.2}
+.hl{background:linear-gradient(transparent 55%,var(--yel) 55%);padding:0 4px}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px)}
+nav .wrap{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;min-height:96px}
+.logo{display:flex;align-items:center;text-decoration:none}
+.logo img{width:50px;height:50px;object-fit:contain;display:block}
+.links{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.links a{text-decoration:none;padding:10px 20px;border-radius:999px;font-weight:500;font-size:17px;color:var(--mute);transition:background .2s,color .2s}
+.links a:hover{color:var(--ink)}
+.links a.on{background:var(--ink);color:var(--bg)}
+nav .talk{min-height:52px;padding:0 24px 0 26px;font-size:17px;gap:22px;box-shadow:0 8px 22px -10px rgba(15,26,56,.55)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;border:0;font-size:15px;white-space:nowrap;cursor:pointer;font-family:inherit}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+/* hero */
+.hero{padding:clamp(56px,9vw,120px) 0 clamp(48px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);column-gap:clamp(28px,4vw,64px);align-items:center}
+.hero .script{grid-column:1/-1}
+.script{margin:0 0 26px;line-height:1}
+.crayon{position:relative;white-space:nowrap;padding:0 .12em}
+.crayon::before{content:"";position:absolute;inset:.1em -.12em -.02em;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 50' preserveAspectRatio='none'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0.96 0 0 0 0 0.68 0 0 0 0 0.8 0 0 0 -1.4 1.25'/%3E%3CfeComposite in2='SourceGraphic' operator='in'/%3E%3C/filter%3E%3Cpath d='M4 12 Q60 2 120 8 T196 10 L194 42 Q120 48 60 44 T6 40Z' fill='%23000' filter='url(%23f)'/%3E%3C/svg%3E") center/100% 100% no-repeat;opacity:.9}
+.script .at{white-space:nowrap}
+.script img{display:block;width:min(100%,800px);height:auto}
+.hero .hl1{font-family:Sora,sans-serif;font-weight:700;font-size:clamp(30px,3.3vw,46px);letter-spacing:-.045em;line-height:1.15}
+.hero .lead{font-size:clamp(17px,1.5vw,20px);line-height:1.65;max-width:62ch;margin:24px 0 36px;color:var(--mute)}
+.hero .go{min-height:56px;padding:0 26px;font-size:18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.buddy{display:flex;flex-direction:column;align-items:center;text-align:center}
+.buddy .desk{width:min(400px,100%);height:auto;display:block;transform-origin:50% 90%;transition:transform .18s}
+.say{min-height:2.6em;font-family:"Nothing You Could Do",cursive;font-size:20px;line-height:1.3;color:var(--ink);margin:4px 0 18px;max-width:20ch}
+.wbtn{min-height:52px;min-width:min(260px,100%);border-radius:999px;border:1.5px solid color-mix(in srgb,var(--ink) 35%,transparent);background:transparent;color:var(--ink);font:500 17px Inter,sans-serif;cursor:pointer;transition:background .2s}
+.wbtn:hover{background:var(--card)}
+.wbtn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.cap{margin-top:16px;color:var(--mute);font-size:16px;max-width:26ch}
+.blink .desk{transform:rotate(-3deg) scale(1.03)}
+.panel{position:relative;background:var(--blue);border-radius:32px;min-height:440px;overflow:hidden}
+.fl{position:absolute;background:var(--card);border-radius:18px;padding:16px 18px;box-shadow:0 10px 30px -14px rgba(20,22,40,.35);font-size:14px}
+.f1{left:7%;top:9%;width:58%}
+.f2{right:6%;top:40%;width:52%}
+.f3{left:9%;bottom:9%;width:62%}
+.spark{display:flex;align-items:flex-end;gap:6px;height:70px;margin:10px 0 6px}
+.spark i{flex:1;background:var(--acc);border-radius:5px 5px 2px 2px;opacity:.35}
+.spark i:nth-last-child(-n+2){opacity:1}
+.big{font:800 30px/1 "Plus Jakarta Sans",sans-serif}
+.srch{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:999px;padding:10px 14px;color:var(--mute)}
+.srch b{width:14px;height:14px;border:2px solid var(--mute);border-radius:50%;flex:none}
+.g{font:800 22px/1 "Plus Jakarta Sans",sans-serif;margin-bottom:10px}
+.g span:nth-child(1){color:#b0e0e6}.g span:nth-child(2){color:#ea4335}.g span:nth-child(3){color:#f4b400}.g span:nth-child(4){color:#34a853}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(32px,4vw,48px)}
+.stat{border-top:2px solid var(--ink);padding-top:12px}
+.stat b{display:block;font:800 clamp(28px,3vw,38px)/1 "Plus Jakarta Sans",sans-serif}
+.stat span{font-size:14px;color:var(--mute)}
+/* shared mini UI */
+.ui{background:var(--card);border-radius:14px;padding:14px;box-shadow:0 10px 28px -16px rgba(20,22,40,.45);font-size:13px;line-height:1.35;width:78%}
+.ui.ph{width:52%;border-radius:20px}
+.ui .h{font:700 15px/1.2 "Plus Jakarta Sans",sans-serif;margin:8px 0 10px}
+.ui .b{display:inline-block;background:var(--ink);color:var(--bg);border-radius:999px;padding:6px 12px;font-weight:600;font-size:12px}
+.ui .b.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.bar{display:flex;gap:5px}.bar i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tabs span,.chips span{border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:12px}
+.tabs span:first-child{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.sw{display:flex;gap:6px;margin-bottom:10px}.sw i{width:22px;height:22px;border-radius:50%}
+.sl{height:8px;border-radius:9px;background:var(--line);margin:6px 0 4px;overflow:hidden}.sl i{display:block;height:100%;background:#ea4335}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.tog{width:34px;height:20px;border-radius:9px;background:#34a853;position:relative}.tog::after{content:"";position:absolute;right:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff}
+.inp{border:1px solid var(--line);border-radius:8px;padding:4px 10px;color:var(--mute);flex:1}
+/* project cards */
+section{padding:clamp(48px,6vw,88px) 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.head p{max-width:46ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,28px)}
+.card{text-decoration:none;display:block}
+.thumb{position:relative;aspect-ratio:3/2;border-radius:24px;display:grid;place-items:center;overflow:hidden;transition:transform .3s}
+.card:hover .thumb{transform:translateY(-4px)}
+.arrow{position:absolute;right:14px;bottom:14px;width:40px;height:40px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:600}
+.card h3{margin-top:20px;font-size:clamp(22px,2vw,26px)}
+.card p{color:var(--mute);margin-top:6px;font-size:16px}
+.thumb>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* other work */
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;border-top:1px solid var(--line)}
+.more a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:18px 4px;border-bottom:1px solid var(--line);text-decoration:none}
+.more a:hover b{text-decoration:underline}
+.more b{font-weight:600}
+.more span{font-size:14px;color:var(--mute);grid-column:1}
+.more em{font-style:normal;font-size:13px;color:var(--mute);grid-row:1;grid-column:2;white-space:nowrap}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+.me{background:var(--yel);border-radius:32px;padding:32px;text-align:center}
+.me svg{width:min(240px,70%);height:auto}
+.me blockquote{margin:18px 0 0;font-family:Caveat,cursive;font-size:clamp(24px,2.4vw,30px);line-height:1.25}
+.about .txt p{font-size:17px;margin-bottom:14px;max-width:62ch}
+.xp{margin:28px 0;border-top:1px solid var(--line)}
+.xp div{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.xp span{color:var(--mute);font-size:14px;white-space:nowrap}
+.xp small{display:block;color:var(--mute);font-size:14px}
+.skills{display:flex;flex-wrap:wrap;gap:8px}
+.skills span{padding:7px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px}
+/* contact */
+.contact{background:var(--bg);border-top:1px solid var(--line)}
+.contact h2{font-size:clamp(40px,8vw,104px);line-height:1;max-width:12ch}
+.pills{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 16px}
+.pills a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:600;color:#161821}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:22px;padding-bottom:28px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+/* case study */
+.case{padding:clamp(28px,4vw,48px) 0 clamp(48px,6vw,88px)}
+.back{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500;border-bottom:1.5px solid var(--line)}
+.case .kick{margin:28px 0 12px;color:var(--mute)}
+.case .intro{font-size:18px;max-width:62ch;margin:18px 0 0}
+.cstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin:32px 0}
+.cbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start}
+.cbody .thumb{position:sticky;top:100px;aspect-ratio:3/2}
+.blk{padding:22px 0;border-top:1px solid var(--line)}
+.blk h3{font-size:22px;margin-bottom:10px}
+.blk ul{margin:0;padding-left:20px}.blk li{margin:6px 0}
+.next{margin-top:40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+/* detailed case study */
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:32px 0 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.meta dt{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#8a0f0f;margin-bottom:6px}
+.meta dd{margin:0;font-size:15px;line-height:1.5}
+.hero-img{position:relative;margin:36px 0 0;border-radius:24px;overflow:hidden;aspect-ratio:3/2;background:var(--card)}
+.hero-img>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.case .cstats{margin:36px 0 12px}
+.cs{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(16px,4vw,64px);padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--line)}
+.cs h2,.decs h2{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.03em}
+.cs p{font-size:17px;line-height:1.75;color:var(--mute);max-width:64ch}
+.ticks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
+.ticks li{position:relative;padding-left:24px;font-size:16px;color:var(--mute)}
+.ticks li::before{content:"";position:absolute;left:0;top:8px;width:10px;height:10px;border-radius:50%;background:#b0e0e6;box-shadow:0 0 0 3px #e3f4f6}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:14px;counter-reset:st}
+.steps li{counter-increment:st;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.steps li::before{content:counter(st);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#b0e0e6;color:#0f1a38;font-weight:700;font-size:14px;margin-bottom:12px}
+.steps b{display:block;font:700 17px/1.3 Sora,sans-serif;margin-bottom:6px}
+.steps span{font-size:15px;color:var(--mute);line-height:1.6}
+.decs{padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--line)}
+.dec{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(28px,4vw,48px)}
+.dec.flip .shot{order:2}
+.dec h3{font-size:clamp(20px,2vw,24px);letter-spacing:-.02em;margin-bottom:10px}
+.dec p{font-size:16px;line-height:1.75;color:var(--mute)}
+.shot{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 16px 36px -24px rgba(15,26,56,.45)}
+.shot .frame{display:flex;gap:6px;padding:10px 12px;background:#f3eee6}
+.shot .frame i{width:9px;height:9px;border-radius:50%;background:#e1d8c8}
+.shot .frame i:first-child{background:#f08a7e}.shot .frame i:nth-child(2){background:#f5c860}.shot .frame i:nth-child(3){background:#8fd19e}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{font-size:13px;color:var(--mute);padding:10px 14px;border-top:1px solid var(--line)}
+.out{background:#eef8f9;border-radius:24px;border-top:0;padding:clamp(24px,4vw,44px);margin-top:12px}
+.out p{color:#0f1a38;font-size:18px;margin-bottom:22px}
+@media (max-width:760px){.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.cs{grid-template-columns:minmax(0,1fr)}.dec,.dec.flip{grid-template-columns:minmax(0,1fr)}.dec.flip .shot{order:0}.ticks{grid-template-columns:minmax(0,1fr)}.hero-img{border-radius:16px}.steps{grid-template-columns:minmax(0,1fr)}}
+/* beyond page */
+.bey{padding:clamp(36px,5vw,64px) 0 clamp(56px,7vw,96px)}
+.eyebrow{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
+.bey h1{font-size:clamp(36px,4.6vw,58px);letter-spacing:-.045em;max-width:12ch}
+.bey .lead{font-size:17px;color:var(--mute);max-width:44ch;margin:20px 0 26px}
+.pinkbtn{display:inline-flex;align-items:center;gap:22px;min-height:50px;padding:0 22px;border-radius:999px;background:#f4a7c8;color:#0f1a38;text-decoration:none;font-weight:500}
+.pinkbtn:hover{background:#ef93ba}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-top:clamp(40px,5vw,64px)}
+.tile{position:relative;border-radius:18px;overflow:hidden;min-height:340px;display:flex;align-items:flex-end;text-decoration:none;box-shadow:0 10px 30px -18px rgba(15,26,56,.35)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .cap2{position:relative;margin:16px;background:rgba(255,255,255,.92);border-radius:14px;padding:12px 16px;color:#0f1a38;max-width:calc(100% - 32px)}
+.tile .cap2 b{display:block;font:700 18px/1.2 Sora,sans-serif;letter-spacing:-.02em}
+.tile .cap2 span{font-size:14px;color:#4b5468}
+.tile .ph{position:absolute;inset:0;display:grid;place-items:center;font:600 14px Inter,sans-serif;color:rgba(15,26,56,.45)}
+.t-big{grid-column:span 7;min-height:440px}.t-side{grid-column:span 5;min-height:440px}.t-full{grid-column:1/-1;min-height:520px}.t-a{grid-column:span 5}.t-b{grid-column:span 7}
+@media (max-width:760px){.bento{grid-template-columns:minmax(0,1fr);gap:18px}.t-big,.t-side,.t-full,.t-a,.t-b{grid-column:auto;min-height:300px}}
+.art{columns:3 260px;column-gap:28px;margin-top:clamp(40px,5vw,64px)}
+.piece{break-inside:avoid;margin:0 0 28px;background:#fff;padding:10px;border-radius:16px;box-shadow:0 10px 28px -16px rgba(15,26,56,.3)}
+.piece img{display:block;width:100%;height:auto;border-radius:10px}
+.contact{background:#fffbf5;border-top:1px solid var(--line);padding:clamp(64px,9vw,120px) 0 clamp(40px,5vw,64px)}
+.contact h2{font-size:clamp(44px,8.2vw,112px);line-height:1.02;letter-spacing:-.045em;max-width:13ch}
+.pills{display:flex;flex-wrap:wrap;gap:14px;margin:clamp(28px,3vw,40px) 0 0}
+.pills a{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px 0 18px;border-radius:999px;text-decoration:none;font-weight:500;font-size:17px;color:#0f1a38;box-shadow:0 8px 20px -12px rgba(15,26,56,.45);transition:transform .2s}
+.pills a:hover{transform:translateY(-2px)}
+.pills svg{width:20px;height:20px;fill:none;stroke:#0f1a38;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pills svg.fill{fill:#0f1a38;stroke:none}
+.pills .dotf{fill:#0f1a38;stroke:none}
+.foot{background:#fffbf5}
+/* powder blue buttons */
+.btn{background:#b0e0e6;color:#0f1a38}
+.btn:hover{background:#9dd6dd}
+.btn.ghost{background:transparent;color:#0f1a38;box-shadow:inset 0 0 0 1.5px #8fcbd3}
+.links a.on{background:#b0e0e6;color:#0f1a38}
+.links a:hover{color:#0f1a38}
+nav .talk{box-shadow:0 8px 22px -12px rgba(80,150,160,.7)}
+.ui .b{background:#b0e0e6;color:#0f1a38}
+/* blood red accents */
+.red{color:#8a0f0f}
+.eyebrow{color:#8a0f0f}
+.arrow{background:#8a0f0f;color:#fff}
+.card:hover .arrow{background:#6e0b0b}
+.ul{text-decoration-color:#8a0f0f}
+.motto{color:#8a0f0f!important}
+.case .kick{color:#8a0f0f}
+.blk h3::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#8a0f0f;margin-right:10px;vertical-align:middle}
+.stat{border-top-color:#8a0f0f}
+.xp{border-top-color:#8a0f0f}
+.me blockquote{color:#8a0f0f}
+::selection{background:#8a0f0f;color:#fff}
+/* responsive nav + icon pills */
+@media (max-width:900px){.links{flex-wrap:nowrap;justify-content:space-between;gap:0;margin:0 -6px}.links a{flex:none;white-space:nowrap;font-size:clamp(11px,3.3vw,15px);padding:8px clamp(6px,1.7vw,14px);letter-spacing:-.01em}}
+@media (max-width:600px){.pills{gap:12px}.pills a{width:56px;height:56px;min-height:56px;padding:0;justify-content:center}.pills a .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.pills svg{width:24px;height:24px}}
+@media (max-width:600px){footer .wrap{font-size:12px;gap:8px;flex-wrap:nowrap;align-items:center}footer .wrap a{white-space:nowrap}}
+.links .short{display:none}
+@media (max-width:600px){.links .full{display:none}.links .short{display:inline}.links{justify-content:space-between;gap:4px;margin:0;width:100%}.links a{font-size:15px;padding:8px 16px}}
+@media (max-width:900px){nav .wrap{grid-template-columns:minmax(0,1fr) auto;justify-content:stretch}nav .logo{justify-self:start}.links{justify-self:stretch}}
+/* journey timeline */
+.journey{list-style:none;margin:24px 0 8px;padding:0;position:relative}
+.journey::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:linear-gradient(#b0e0e6,#8a0f0f)}
+.abt .journey li{position:relative;display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:14px;margin:0;padding:0 0 22px 30px}
+.journey li::before{content:"";position:absolute;left:0;top:6px;width:12px;height:12px;border-radius:50%;background:#fcf8f3;border:2px solid #8a0f0f}
+.journey .yr{display:inline-block;align-self:start;font-size:13px;font-weight:600;color:#0f1a38;background:#b0e0e6;border-radius:999px;padding:3px 10px;text-align:center;white-space:nowrap}
+.journey b{display:block;font:700 17px/1.35 Sora,sans-serif;color:var(--ink)}
+.abt .txt .journey p{margin-top:4px;font-size:15.5px;line-height:1.65}
+.journey .now::before{background:#8a0f0f;box-shadow:0 0 0 4px rgba(138,15,15,.15)}
+.journey .now .yr{background:#8a0f0f;color:#fff}
+@media (max-width:600px){.abt .journey li{grid-template-columns:minmax(0,1fr);gap:6px}.journey .yr{justify-self:start}}
+/* journey flow (life page) */
+.flowsec{margin-top:clamp(40px,5vw,64px);margin-bottom:clamp(24px,4vw,48px)}
+.flowsec h2{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.04em}
+.flowlead{font-size:17px;margin:12px 0 0;max-width:52ch}
+.flow{list-style:none;margin:clamp(32px,4vw,56px) 0 0;padding:0;position:relative}
+.flow::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;border-radius:3px;background:linear-gradient(#b0e0e6,#ffd46b 40%,#f6b3cf 70%,#8a0f0f)}
+.st{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);align-items:center;margin-bottom:clamp(18px,2.5vw,28px)}
+.st .node{grid-column:2;justify-self:center;position:relative;z-index:1;background:var(--c);color:#0f1a38;font-weight:700;font-size:13px;padding:7px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 0 0 6px #fcf8f3}
+.st .card{grid-column:1;grid-row:1;position:relative;background:#fff;border-radius:18px;padding:20px 22px;box-shadow:0 14px 34px -22px rgba(15,26,56,.45);border-top:4px solid var(--c)}
+.st:nth-child(even) .card{grid-column:3}
+.st .card::after{content:"";position:absolute;top:50%;width:26px;height:2px;background:var(--c);right:-26px}
+.st:nth-child(even) .card::after{right:auto;left:-26px}
+.st b{display:block;font:700 18px/1.35 Sora,sans-serif;color:#0f1a38;letter-spacing:-.01em}
+.st p{margin:6px 0 0;font-size:15.5px;line-height:1.65;color:var(--mute)}
+.st.now .node{color:#fff;box-shadow:0 0 0 6px #fcf8f3,0 0 0 10px rgba(138,15,15,.18)}
+.st.now .card{background:#fff6f5}
+@media (min-width:761px){.st+.st{margin-top:-44px}}
+.flow.js .st{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+.flow.js .st.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.flow.js .st{opacity:1;transform:none;transition:none}}
+@media (max-width:760px){.flow::before{left:16px}.st{grid-template-columns:minmax(0,1fr);padding-left:44px;gap:10px}.st .node{grid-column:1;justify-self:start;margin-left:-44px;position:relative;left:0;box-shadow:0 0 0 5px #fcf8f3}.st .card,.st:nth-child(even) .card{grid-column:1;grid-row:2}.st .card::after{display:none}.st.now .node{box-shadow:0 0 0 5px #fcf8f3,0 0 0 9px rgba(138,15,15,.18)}}
+/* vertical railway */
+.tix{flex:none;background:#fff;border:2px dashed #0f1a38;border-radius:12px;padding:10px 16px;min-width:190px;box-shadow:0 10px 24px -16px rgba(15,26,56,.5)}
+.tix::before,.tix::after{content:"";position:absolute;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#fcf8f3}
+.tix::before{left:-9px}.tix::after{right:-9px}
+.tix small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8a0f0f;font-weight:700}
+.tix b{display:block;font:700 17px/1.25 Sora,sans-serif;color:#0f1a38;margin-top:2px;white-space:nowrap}
+.dots8{display:flex;gap:4px;margin-top:8px}
+.dots8 i{width:14px;height:4px;border-radius:2px;background:#e1d8c8}
+.dots8 i.on{background:#8a0f0f}
+
+.railv{position:relative;padding:clamp(24px,3vw,40px) 0 clamp(40px,6vw,80px)}
+.rv-body{position:relative;margin-top:clamp(40px,6vw,64px)}
+.rv-svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.rv-stations{list-style:none;margin:0;padding:0}
+.vs{position:absolute;width:var(--cw,380px)}
+.vboard{display:inline-flex;flex-direction:column;align-items:center;margin-bottom:10px;position:relative}
+.vboard b{background:#ffd23f;border:3px solid #0f1a38;border-radius:6px;padding:8px 16px;font:800 15px/1.1 Sora,sans-serif;letter-spacing:.02em;color:#0f1a38;white-space:nowrap}
+.vboard span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5b6275;font-weight:600;margin-top:20px}
+.vboard::before,.vboard::after{content:"";position:absolute;top:calc(100% - 38px);width:5px;height:20px;background:#0f1a38;border-radius:2px}
+.vboard::before{left:22%}.vboard::after{right:22%}
+.vs.right{text-align:right}
+.vs.right .vcard{text-align:left}
+.vs.last .vboard b{background:#8a0f0f;color:#fff}
+.vcard{background:#fff;border-radius:16px;padding:16px 18px;border-top:5px solid var(--c);box-shadow:0 18px 36px -22px rgba(15,26,56,.5);opacity:.6;transform:scale(.97);transition:opacity .45s ease,transform .45s ease}
+.vs.here .vcard,.vs.past .vcard{opacity:1;transform:none}
+.vs.here .vboard b{box-shadow:0 0 0 5px rgba(255,210,63,.4)}
+.vcard .chip{display:inline-block;font-size:12px;font-weight:700;background:color-mix(in srgb,var(--c) 35%,#fff);color:#0f1a38;border-radius:999px;padding:3px 10px}
+.vs.last .vcard .chip{background:#8a0f0f;color:#fff}
+.vcard h3{font-size:18px;letter-spacing:-.02em;margin:8px 0 4px;color:#0f1a38}
+.vcard p{font-size:14.5px;line-height:1.6;color:var(--mute)}
+.vcard .btn{margin-top:12px;min-height:42px;font-size:14px}
+.rv-can{position:absolute;left:0;top:0;z-index:3;pointer-events:none;will-change:transform}
+.vb{position:absolute;width:300px;z-index:2;text-align:center;pointer-events:none}
+.vb canvas{display:block;margin:0 auto}
+.vb-tag{display:inline-flex;flex-direction:column;gap:2px;margin:-6px auto 0;background:#fff;border:2px solid #0f1a38;border-radius:12px;padding:7px 14px;box-shadow:3px 3px 0 #0f1a38;opacity:0;transform:translateY(8px) scale(.96);transition:opacity .45s ease .55s,transform .45s ease .55s}
+.vb-tag b{font:700 13.5px/1.25 Sora,sans-serif;color:#0f1a38;letter-spacing:-.01em}
+.vb-tag span{font-size:12px;color:#8a0f0f;font-weight:600}
+.vb.on .vb-tag{opacity:1;transform:none}
+.vb.in{position:static;float:right;width:auto;margin:-8px -8px 0 6px}
+.vb.in .vb-tag{display:none}
+.rv-tix{position:fixed;min-width:0;right:max(4vw,16px);top:calc(var(--navh,96px) + 16px);z-index:6;opacity:0;transform:translateY(-8px);transition:opacity .3s,transform .3s;pointer-events:none}
+.rv-tix.show{opacity:1;transform:none}
+.rv-tix::before,.rv-tix::after{background:#fcf8f3}
+@media (prefers-reduced-motion:reduce){.vcard,.rv-tix{transition:none}}
+@media (max-width:760px){.vboard b{font-size:13px;padding:6px 12px}.vcard{padding:14px 16px}.vcard h3{font-size:16px}.vcard p{font-size:13.5px}.rv-tix{top:auto;bottom:14px;right:50%;transform:translate(50%,8px)}.rv-tix.show{transform:translate(50%,0)}}
+/* more case studies */
+.bh{font-size:clamp(26px,3vw,36px);letter-spacing:-.04em;margin-top:clamp(40px,5vw,64px)}
+.more2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,28px);margin-top:24px}
+.mc{text-decoration:none;display:block}
+.mc-cov{position:relative;aspect-ratio:3/2;border-radius:20px;overflow:hidden;display:grid;place-items:center;transition:transform .3s}
+.mc:hover .mc-cov{transform:translateY(-4px)}
+.mc-cov img{width:100%;height:100%;object-fit:cover;object-position:left top;display:block}.mc-cov{background:#eef0f3;box-shadow:0 0 0 1px rgba(15,26,56,.08)}.mc.wide{grid-column:span 2}.mc.wide .mc-cov{aspect-ratio:3.1/1}@media (max-width:600px){.mc.wide{grid-column:auto}.mc.wide .mc-cov{aspect-ratio:3/2}}
+
+.dev{background:rgba(255,255,255,.92);color:#0f1a38;box-shadow:0 18px 30px -18px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:7px}
+.dev b{font:700 15px/1.2 Sora,sans-serif;letter-spacing:-.02em}
+.dev span{display:block;height:7px;border-radius:4px;background:currentColor;opacity:.12}
+.dev span.s{width:55%}
+.dev.br{width:74%;border-radius:12px;padding:12px 14px 16px}
+.dev.br .bar{display:flex;gap:5px;margin-bottom:4px}
+.dev.br .bar i{width:7px;height:7px;border-radius:50%;background:#e1d8c8}
+.dev.ph{width:34%;aspect-ratio:9/16;border-radius:18px;padding:22px 12px 12px;position:relative;transform:translateY(14%)}
+.dev.ph>i{position:absolute;top:8px;left:50%;width:30%;height:5px;margin-left:-15%;border-radius:3px;background:#e1d8c8}
+.dev.ph b{font-size:13px}
+.mc-tag{font-size:14px;color:#8a0f0f;margin:14px 0 4px;font-weight:600}
+.mc h3{font-size:clamp(19px,1.8vw,22px)}
+.mc-line{color:var(--mute);margin-top:4px;font-size:15px}
+@media (max-width:900px){.more2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.more2{grid-template-columns:minmax(0,1fr)}}
+/* life page */
+figure{margin:0}
+.life{padding:clamp(36px,5vw,64px) 0 clamp(56px,7vw,96px)}
+.life h1{font-size:clamp(36px,4.6vw,58px);letter-spacing:-.045em}
+.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,4vw,56px) clamp(28px,3.5vw,48px);margin-top:clamp(40px,5vw,64px);padding:0 clamp(0px,2vw,24px)}
+.pol{position:relative;background:#fff;border-radius:12px;padding:12px 12px 0;aspect-ratio:3/4;margin-bottom:0;box-shadow:0 10px 28px -14px rgba(15,26,56,.28);transition:transform .25s}
+.pol:hover{transform:rotate(0deg) scale(1.03)!important;z-index:2}
+.pol .pic{position:relative;height:calc(100% - 46px);border-radius:6px;overflow:hidden;background:#f3eee6}
+.pol .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pol .pic span{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:#9a9385}
+.pol figcaption{height:46px;display:flex;align-items:center;justify-content:center;font-family:Caveat,cursive;font-size:21px;color:#0f1a38}
+.tape{position:absolute;top:-9px;left:50%;width:62px;height:18px;transform:translateX(-50%) rotate(-4deg);opacity:.9;border-radius:2px}
+@media (max-width:900px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px;padding:0}}
+/* about page */
+.abt{padding:clamp(36px,5vw,64px) 0 clamp(56px,7vw,96px)}
+.abt .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.photo{position:sticky;top:110px}
+.photo img{display:block;width:min(100%,520px);height:auto;margin:0 auto}
+.ring{position:relative;width:min(100%,460px);aspect-ratio:1;margin:0 auto}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ring svg text{font-family:"Courier Prime",monospace;font-size:15px;letter-spacing:.06em;fill:#0f1a38}
+.ring img{position:absolute;left:12%;top:12%;width:76%;height:76%;object-fit:contain}
+.abt h1{font-size:clamp(38px,4.8vw,60px);letter-spacing:-.045em;max-width:9ch}
+.abt .txt p{font-size:17px;line-height:1.75;color:var(--mute);margin-top:20px;max-width:60ch}
+.abt .txt p b,.abt .txt li b{color:var(--ink);font-weight:600}
+.abt .txt h2{margin-top:44px;font-size:clamp(28px,3vw,38px);letter-spacing:-.04em}
+.ybtn{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:999px;background:#ffcc33;color:#0f1a38;text-decoration:none;font-weight:500;margin-top:24px}
+.ybtn:hover{background:#ffc21a}
+.abt ul{margin:14px 0 0;padding-left:22px;color:var(--mute);font-size:17px;line-height:1.75}
+.abt li{margin:10px 0;padding-left:4px}
+.motto{font-weight:600;color:var(--ink)!important}
+.ul{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:#f4a7c8;text-decoration-thickness:2px;text-underline-offset:4px}
+@media (max-width:760px){.abt .wrap{grid-template-columns:minmax(0,1fr)}.ring{width:min(100%,360px)}.photo{position:static}.photo img{width:min(100%,400px)}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.fl{animation:bob 6s ease-in-out infinite}.f2{animation-delay:-2s}.f3{animation-delay:-4s}
+@media (prefers-reduced-motion:reduce){.fl{animation:none}html{scroll-behavior:auto}.thumb,.btn{transition:none}}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}nav .wrap{grid-template-columns:minmax(0,1fr) auto;padding-top:10px;padding-bottom:10px;min-height:0}.links{grid-column:1/-1;grid-row:2;justify-content:space-between;width:100%}}
+@media (max-width:760px){.hero .wrap,.about,.cbody{grid-template-columns:minmax(0,1fr)}.panel{min-height:380px}.cbody .thumb{position:relative;top:0;aspect-ratio:3/2}.more{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:minmax(0,1fr)}nav .talk{min-height:46px;font-size:15px;gap:12px}.xp div{grid-template-columns:minmax(0,1fr);gap:2px}.fl{font-size:13px;padding:12px 14px}.f1{width:70%}.f2{width:62%}.f3{width:74%}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Himanshi, home"><img src="avatar128.png" alt="Himanshi"></a>
+    <div class="links">
+      <a href="#work" class="on">Work</a><a href="#beyond" aria-label="Beyond product design"><span class="full">Beyond product design</span><span class="short" aria-hidden="true">BOD</span></a><a href="#life" aria-label="Life and all"><span class="full">Life and all</span><span class="short" aria-hidden="true">L&amp;A</span></a><a href="#about-me">About</a>
+    </div>
+    <a class="btn talk" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
+  </div>
+</nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="face">
+      <rect x="4" y="4" width="92" height="92" rx="30" fill="#b0e0e6"/>
+      <circle cx="18" cy="18" r="6" fill="#f4b400"/><circle cx="84" cy="20" r="4" fill="#34a853"/><circle cx="86" cy="84" r="5" fill="#ea4335"/>
+      <path d="M24 92c0-22 12-32 26-32s26 10 26 32z" fill="#f9c9dc"/>
+      <path d="M26 56c-4-30 10-42 24-42s28 12 24 42c-4 6-8 8-10 8V40H36v24c-2 0-6-2-10-8z" fill="#1d1a22"/>
+      <ellipse cx="50" cy="46" rx="15" ry="17" fill="#e2a679"/>
+      <path d="M34 40c4-12 26-14 32 0-8-4-22-5-32 0z" fill="#1d1a22"/>
+      <circle cx="44" cy="46" r="2" fill="#1d1a22"/><circle cx="56" cy="46" r="2" fill="#1d1a22"/>
+      <path d="M45 54q5 4 10 0" stroke="#1d1a22" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="40" cy="52" r="3" fill="#ea4335" opacity=".35"/><circle cx="60" cy="52" r="3" fill="#ea4335" opacity=".35"/>
+    </g>
+  </defs>
+</svg>
+
+<main id="home">
+  <header class="hero dots" id="top">
+    <div class="wrap">
+      <h1 class="script"><img src="hello.png" alt="Hi, I am Himanshi, UI/UX Designer at Dancing Numbers" width="1492" height="159"></h1>
+      <div>
+        <h2 class="hl1">Making complex SaaS simple<span class="red">.</span><br>Designing UX that whispers<span class="red">.</span></h2>
+        <p class="lead">For the past 4+ years, I've been designing SaaS and D2C products used by 50,000+ people. At Dancing Numbers, I turn complex accounting workflows into screens that feel calm, clear and easy to trust.</p>
+        <div class="cta"><a class="btn go" href="#work">Explore my work</a></div>
+      </div>
+      <div class="buddy" id="buddy">
+        <img class="desk" src="desk.webp" alt="A pink laptop with a smiley sticker, a coffee mug, a plant and a stack of books" width="800" height="503">
+        <p class="say" id="say" aria-live="polite"></p>
+        <button class="wbtn" id="wbtn" type="button">Whisper to me</button>
+        <p class="cap">Good design shouldn't shout. It should whisper.</p>
+      </div>
+    </div>
+  </header>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="head">
+        <h2>Selected work<span class="red">.</span></h2>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+
+  <section id="about">
+    <div class="wrap about">
+      <div class="me">
+        <img src="avatar480.png" alt="Illustrated portrait of Himanshi" style="width:min(260px,75%);height:auto">
+        <blockquote>"Good design shouldn't shout. It should whisper."</blockquote>
+      </div>
+      <div class="txt">
+        <h2 style="margin-bottom:20px">I speak both Figma and code<span class="red">.</span></h2>
+        <p>Five months in backend and APIs taught me what engineers need. So my designs ship the way they look in Figma, from the first research call to the final QA pass.</p>
+        <div class="xp">
+          <div><span>Mar 2024 – now</span><p><b>UI/UX Designer, Dancing Numbers</b></p></div>
+          <div><span>Sep 2022 – Mar 2024</span><p><b>UI/UX Designer, iRasus Technologies</b></p></div>
+          <div><span>Education</span><p><b>MCA, CGPA 9.4/10 · Google UX Certificate</b></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="beyond" class="bey dots" hidden>
+  <div class="wrap">
+    <h1>Where I play with ideas<span class="red">.</span></h1>
+    <p class="lead">Concepts, client sites and side projects that didn't fit on the home page, plus a few pages from my sketchbook.</p>
+    <h2 class="bh">More case studies<span class="red">.</span></h2>
+    <div class="more2" id="more2"></div>
+    <h2 class="bh">From my sketchbook<span class="red">.</span></h2>
+    <p class="mute" style="margin-top:8px">When I step away from Figma, I pick up pens, pastels and markers.</p>
+    <div class="art" id="art"></div>
+  </div>
+</main>
+
+<main id="life" class="life dots" hidden>
+  <div class="wrap">
+    <h1>From code to calm,<br>one stop at a time<span class="red">.</span></h1>
+    <p class="lead" style="font-size:17px;color:var(--mute);margin:18px 0 0;max-width:48ch">Eight stops on one track: the school, classrooms and desks that turned a curious coder into a UX designer. Scroll, and the train will take you along.</p>
+  </div>
+  <section class="railv" id="railv" aria-label="My journey as a train ride, eight stops">
+    <div class="wrap rv-wrap">
+      <div class="rv-body" id="rvBody">
+        <svg class="rv-svg" id="rvSvg" aria-hidden="true">
+          <defs><mask id="rvMask" maskUnits="userSpaceOnUse"><path id="rvM1" fill="none" stroke="#fff" stroke-width="24"/><path id="rvM2" fill="none" stroke="#000" stroke-width="16"/></mask></defs>
+          <path id="rvBank" fill="none" stroke="#dff0e6" stroke-width="64" stroke-linecap="round"/>
+          <path id="rvTies" fill="none" stroke="#9a7a58" stroke-width="34" stroke-dasharray="5 11"/>
+          <path id="rvRail" fill="none" stroke="#545966" stroke-width="24" mask="url(#rvMask)"/>
+        </svg>
+        <ol class="rv-stations" id="rvSt">
+      <li class="vs" style="--c:#b0e0e6" data-n="KV2 Jaipur">
+        <div class="vboard" aria-hidden="true"><b>KV2 JAIPUR</b><span>Jaipur</span></div>
+        <article class="vcard"><span class="chip">Stop 1 · Till 2019</span><h3>Twelve years, one school</h3><p>Class 1 to 12 at Kendriya Vidyalaya No. 2, Jaipur, with Commerce in Classes 11 and 12. Twelve happy years I still smile about.</p></article>
+      </li>
+      <li class="vs" style="--c:#ffd46b" data-n="Subodh College">
+        <div class="vboard" aria-hidden="true"><b>SUBODH COLLEGE</b><span>Jaipur</span></div>
+        <article class="vcard"><span class="chip">Stop 2 · 2019 – 2022</span><h3>Hello, world</h3><p>A BCA at SS Jain Subodh PG College, Jaipur, where I wrote my first lines of code and graduated with a CGPA of 8.6.</p></article>
+      </li>
+      <li class="vs" style="--c:#f6b3cf" data-n="iRasus Tech">
+        <div class="vboard" aria-hidden="true"><b>IRASUS TECH</b><span>First job</span></div>
+        <article class="vcard"><span class="chip">Stop 3 · Sep 2022</span><h3>Learning how products really work</h3><p>My first job: five months of backend development and API integration. I kept asking a question the code couldn't answer: is this easy for the person using it?</p></article>
+      </li>
+      <li class="vs" style="--c:#bfe6cf" data-n="UI/UX Junction">
+        <div class="vboard" aria-hidden="true"><b>UI/UX JN.</b><span>Change of line</span></div>
+        <article class="vcard"><span class="chip">Stop 4 · 2023</span><h3>Switched tracks to design</h3><p>So I changed lines. I designed 10+ B2B and B2C products, from EV fleet dashboards to mobile apps, and one dashboard redesign lifted daily active users by 15%.</p></article>
+      </li>
+      <li class="vs" style="--c:#b0e0e6" data-n="MCA Halt">
+        <div class="vboard" aria-hidden="true"><b>MCA HALT</b><span>Jaipur</span></div>
+        <article class="vcard"><span class="chip">Stop 5 · 2022 – 2024</span><h3>Back to class, on purpose</h3><p>An MCA alongside work, specialising in design and HCI, with a capstone on data-dense dashboard patterns. Finished with a CGPA of 9.4.</p></article>
+      </li>
+      <li class="vs" style="--c:#ffd46b" data-n="Dancing Numbers">
+        <div class="vboard" aria-hidden="true"><b>DANCING NUMBERS</b><span>Gurugram</span></div>
+        <article class="vcard"><span class="chip">Stop 6 · Mar 2024</span><h3>Primary designer at Dancing Numbers</h3><p>I own design for a QuickBooks automation platform used by 50,000+ people, from research and flows to high-fidelity screens and QA.</p></article>
+      </li>
+      <li class="vs" style="--c:#f6b3cf" data-n="Google UX">
+        <div class="vboard" aria-hidden="true"><b>GOOGLE UX</b><span>Certified</span></div>
+        <article class="vcard"><span class="chip">Stop 7 · Dec 2024</span><h3>Making it official</h3><p>Earned the Google UX Design Certificate, putting structure around what I was already doing on the job: research, prototyping and usability testing.</p></article>
+      </li>
+      <li class="vs last" style="--c:#8a0f0f" data-n="Next stop?">
+        <div class="vboard" aria-hidden="true"><b>NEXT STOP?</b><span>Now</span></div>
+        <article class="vcard"><span class="chip">Stop 8 · 4+ years in</span><h3>Still curious, still moving</h3><p>4+ years in: onboarding drop-offs down 25%, hand-off 20% faster, and sites shipped for Sleepsia, Homies, Agile Ventures and more. The next station is yours to name.</p><a class="btn" href="#contact">Let&#39;s talk ↗</a></article>
+      </li>
+        </ol>
+        <canvas class="rv-can" id="rvCan" aria-hidden="true"></canvas>
+      </div>
+    </div>
+    <div class="tix rv-tix" id="rvTix" aria-live="polite"><small>Next stop</small><b id="nextStop">KV2 Jaipur</b><span class="dots8" id="dots8"></span></div>
+  </section>
+</main>
+
+<main id="aboutme" class="abt dots" hidden>
+  <div class="wrap">
+    <div class="photo"><img src="me.webp" alt="Himanshi taking a mirror selfie, surrounded by playful mini versions of herself" width="863" height="1200"></div>
+    <div class="txt">
+      <h1>A little about me<span class="red">.</span></h1>
+      <p>I have a soft spot for messy, data-heavy workflows, and for turning them into screens people barely notice.</p>
+      <p>I'm Himanshi, a <b>UI/UX Designer at Dancing Numbers</b> in Gurugram. A five-month rotation in backend development and API integration taught me to design with the build in mind. I hold an <b>MCA (CGPA 9.4/10)</b> and the <b>Google UX Design Professional Certificate</b>.</p>
+      <p>For the past <b>4+ years</b>, I've designed SaaS and D2C products used by <b>50,000+ users</b>, from data-heavy dashboards at iRasus Technologies, where a redesign lifted daily active users by 15%, to a QuickBooks automation platform at Dancing Numbers.</p>
+      <a class="ybtn" href="https://himanshijain.in/assets/Himanshi_Jain_CV.pdf">Resume</a>
+      <p>I believe good design shouldn't shout. It should whisper. The best interfaces get out of the way, so people can simply get their work done.</p>
+      <h2>Off the clock<span class="red">.</span></h2>
+      <a class="pinkbtn" href="#life" style="margin-top:20px">Explore life and all <span aria-hidden="true">↗</span></a>
+      <p>When I'm not designing product screens, you might find me:</p>
+      <ul>
+        <li>Building brand identities and logos.</li>
+        <li>Designing social media posts and campaign creatives.</li>
+        <li>Drawing and making digital illustrations.</li>
+        <li>Chasing the occasional sunset.</li>
+        <li>Sharing behind-the-scenes of design and weekends on Instagram.</li>
+      </ul>
+      <p class="motto">Research. Design. Test. Repeat.</p>
+      <p>Find my professional work on <a class="ul" href="https://www.linkedin.com/in/himanshi-jain-a589691b5/">LinkedIn</a>, my design work on <a class="ul" href="https://www.behance.net/himanshiiijain">Behance</a>, or say hello at <a class="ul" href="mailto:himanshijain053@gmail.com">himanshijain053@gmail.com</a>.</p>
+    </div>
+  </div>
+</main>
+
+<main id="case" class="case" hidden></main>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's design something that just works<span class="red">.</span></h2>
+    <div class="pills">
+      <a href="mailto:himanshijain053@gmail.com" style="background:#ff8f4a" title="himanshijain053@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="lbl">Email</span></a>
+      <a href="https://www.linkedin.com/in/himanshi-jain-a589691b5/" style="background:#ffc72c" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M5 9h3v10H5zM6.5 4.5a1.8 1.8 0 110 3.6 1.8 1.8 0 010-3.6zM10 9h2.9v1.4c.4-.8 1.5-1.6 3-1.6 3.1 0 3.6 2 3.6 4.6V19h-3v-4.9c0-1.2 0-2.6-1.6-2.6s-1.9 1.2-1.9 2.5v5H10z"/></svg><span class="lbl">LinkedIn</span></a>
+      <a href="https://www.behance.net/himanshiiijain" style="background:#b0e0e6" aria-label="Behance"><svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M3 6h5.2c2 0 3.2 1 3.2 2.6 0 1.1-.6 1.8-1.4 2.1 1.1.3 1.9 1.2 1.9 2.5 0 1.9-1.4 2.9-3.6 2.9H3zm2.4 2v2.5h2.4c.9 0 1.3-.5 1.3-1.2S8.7 8 7.8 8zm0 4.4V15h2.7c1 0 1.5-.5 1.5-1.3s-.5-1.3-1.5-1.3zM15 7h5v1.3h-5zm2.6 2.3c2.3 0 3.6 1.6 3.4 4h-5c.1 1.2.8 1.8 1.8 1.8.7 0 1.2-.3 1.4-.8h1.7c-.4 1.5-1.7 2.3-3.2 2.3-2.2 0-3.6-1.4-3.6-3.6s1.4-3.7 3.5-3.7zm0 1.4c-.9 0-1.5.6-1.6 1.5h3.1c-.1-.9-.6-1.5-1.5-1.5z"/></svg><span class="lbl">Behance</span></a>
+      <a href="https://www.instagram.com/thehimanshi.jain" style="background:#f6a8c9" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" class="dotf"/></svg><span class="lbl">Instagram</span></a>
+    </div>
+  </div>
+</section>
+<footer class="foot"><div class="wrap"><span>Designed by Himanshi Jain · Gurugram, India</span><a href="#top">Back to top ↑</a></div></footer>
+
+<script>
+{
+const P=[
+{id:"dancing-numbers",img:"work-dancing-numbers.webp",c:"var(--blue)",title:"Dancing Numbers",short:"A SaaS website rebuilt around three audiences.",tags:"SaaS · Website redesign",line:"Rebuilding a QuickBooks automation site around the three kinds of people who buy it.",link:"https://www.dancingnumbers.com/",
+thumb:'<div class="ui"><div class="bar"><i></i><i></i><i></i></div><div class="tabs"><span>Accountants</span><span>Small business</span><span>E-commerce</span></div><div class="h">QuickBooks automation, done for you</div><span class="b">Start free trial</span> <span class="b o">Book a demo</span></div>',
+stats:[["50,000+","users of the product"],["10M+","transactions processed"],["5 → 3","navigation sections"]],
+role:"Primary UI/UX designer: audit, information architecture, homepage and page design.",
+problem:"The site had grown into five deeply nested menus. Accountants, small business owners and e-commerce sellers all landed on the same story and had to dig for the part meant for them, and the free trial and demo were easy to miss.",
+process:["Audited the key journeys and ran a heuristic evaluation of the existing site.","Rebuilt the information architecture around three audiences: accountants, small business owners and e-commerce businesses.","Redesigned the homepage so each audience finds its own path in the first screen.","Gave the free trial and demo calls to action a clear, repeated place on every key page."],
+outcome:"Navigation went from five deeply nested menus to three clear sections, with trial and demo always in reach."},
+{id:"sleepsia",img:"work-sleepsia.webp",c:"var(--yel)",title:"Sleepsia",short:"Shop by concern, not by product.",tags:"Shopify · Mobile-first",line:"Shop by what hurts, not by product type, for a sleep-wellness brand.",link:"https://www.sleepsia.in/",
+thumb:'<div class="ui ph"><div class="h">Shop by concern</div><div class="chips"><span>Neck pain</span><span>Back pain</span><span>Pregnancy</span></div><div style="color:#b98900">★★★★★</div><small class="mute">Doctor recommended</small></div>',
+stats:[["7 → 3","top-level menu items"],["5/5","task completion after redesign"],["14+","platforms the brand sells on"]],
+role:"UI/UX designer: UX audit, usability study, navigation and storefront design.",
+problem:"Sleepsia sells memory-foam pillows, bedsheets and sleep accessories. Shoppers usually arrive with a problem, like neck pain, but the store was organised by product type, and the proof that builds trust sat far down the page.",
+process:["Ran a UX audit and a usability study with five users.","Rebuilt navigation around health concerns: neck pain, back pain and pregnancy.","Cut the top level to three entries: Shop by Category, Shop by Concern and Deals.","Moved reviews, doctor recommendations and materials into the first mobile screen."],
+outcome:"Top-level navigation went from seven items to three, and all five test users completed their tasks after the redesign."},
+{id:"agile-ventures",img:"work-agile-ventures.webp",c:"var(--red)",title:"Agile Ventures",short:"Any key page in two clicks.",tags:"Website redesign · IA",line:"Making a diversified group's website easy to find your way around.",link:"https://agileventures.net/",
+thumb:'<div class="ui"><div class="h">Getting to any key page</div><div style="font:700 20px/1.2 \'Plus Jakarta Sans\',sans-serif"><s class="mute" style="font-weight:500">4+ clicks</s> → 2 clicks</div><div class="tabs"><span>Home</span><span>Businesses</span><span>About</span></div></div>',
+stats:[["4+ → 2","clicks to any key page"],["5","competitors audited"]],
+role:"UI/UX designer: audit, stakeholder interviews, information architecture and visual design.",
+problem:"Agile Ventures is a Gurugram-based group with businesses in several sectors. Its website buried key pages four or more clicks deep.",
+process:["Audited the existing site and five competitors.","Ran stakeholder interviews to understand what each business needed from the site.","Restructured the information architecture around how visitors look for the group's businesses."],
+outcome:"Any key page is now two clicks away, down from four or more."},
+{id:"accountspro-llc",img:"work-accountspro-llc.webp",c:"var(--lav)",title:"AccountsPro LLC",short:"Hiring IT talent, made simple for both sides.",tags:"IT staffing · Website design",line:"A staffing website with one clear path for employers and another for candidates.",link:"https://accountsprollc.com/",
+thumb:'<div class="ui"><div class="h" style="margin-top:0">Hire pre-vetted IT talent</div><span class="b">Find talent</span> <span class="b o">Find work</span><div class="tabs" style="margin-top:12px"><span>Contract</span><span>Direct hire</span><span>Dedicated team</span></div></div>',
+stats:[["2","journeys: employers and candidates"],["4","hiring models side by side"],["5,000+","professionals the firm has placed"]],
+role:"UI/UX designer: website design.",
+problem:"AccountsPro LLC, part of the Agile Ventures group, places IT and engineering talent across the US, India and offshore. Its website has to speak to two very different visitors at once: employers who want to hire, and candidates looking for their next role.",
+process:["Split the first screen into two clear paths: Find Talent and Find Work.","Laid out each hiring journey as four simple steps, one track for employers and one for candidates.","Presented the four hiring models side by side: contract, contract-to-hire, direct hire and dedicated team.","Put the firm's trust numbers up front: years placing talent, professionals placed, employers served and time to shortlist."],
+outcome:"A live site where employers and candidates each find their own path from the first screen."},
+{id:"homies",img:"work-homies.webp",c:"var(--grn)",title:"Homies",short:"Everyday home essentials, easy to browse and bundle.",tags:"D2C e-commerce · Home essentials",line:"A home-essentials store for households across India and businesses buying in bulk.",link:"https://dailyhomies.com/",
+thumb:'<div class="ui ph"><div class="h">Made for every part of home</div><div class="chips"><span>Cleaning</span><span>Kitchen</span><span>Comfort</span></div><span class="b">Shop combos</span></div>',
+stats:[["5","home categories"],["2","audiences: homes and businesses"]],
+role:"UI/UX designer: store design.",
+problem:"The Daily Homie, from the Sleepsia family, sells everyday home essentials across India, from cleaning cloths to kitchen tools and home fragrance. It sells to households and to businesses buying in bulk, so the store has to make lots of small, everyday products easy to browse and easy to buy together.",
+process:["Organised the catalogue by part of the home: cleaning, kitchen, comfort, wrapping and home fragrance.","Brought best sellers, new arrivals and what's popular right now onto the homepage.","Designed Smart Combos that bundle related products into one purchase.","Gave bulk buyers their own Homies for Business path."],
+outcome:"A live store where households and businesses each have a clear way to shop."},
+{id:"accountspro",img:"work-accountspro.webp",c:"var(--pink)",title:"AccountsPro",short:"QuickBooks and Sage help, sorted by your problem.",tags:"Accounting · Website redesign",line:"A services site for a New York accounting firm, organised around the problems people arrive with.",link:"https://accountspro.co/",
+thumb:'<div class="ui"><div class="h" style="margin-top:0">24/7 QuickBooks and Sage support</div><div class="tabs"><span>QuickBooks</span><span>Sage</span><span>Error fixes</span><span>Migration</span></div><div style="margin-top:10px"><span class="b">Talk to an expert</span></div></div>',
+stats:[["4","problem-first service groups"],["24/7","support offer on the homepage"]],
+role:"UI/UX designer: information architecture and website design.",
+problem:"AccountsPro is a New York firm that supports businesses on QuickBooks and Sage. People usually arrive with one specific problem, but they had to hunt through a list of services to find the right help.",
+process:["Restructured the services into problem-first groups: QuickBooks, Sage, Error Resolution and Migration.","Put the 24/7 support offer on the homepage, where worried visitors see it first.","Designed the site for a WordPress build."],
+outcome:"Visitors can go straight from the problem they have to the service that fixes it."}
+];
+const M=[
+["Deep Portfolio","Five deep-dive case studies, each documented with the real brand colours, type and spacing of the product","5 case studies · Brand audits","https://hjcasestudy.netlify.app/","more/deep.webp",1],
+["Havyn","Luxury PG discovery and booking, designed trust-first","Concept · Web","https://www.figma.com/design/cIp2rzcnY2bZiUs9DNSY2n/Havyn-Demo","more/havyn.webp"],
+["Cinevo","A simpler way to discover, book and experience movies","Concept · Mobile app","https://www.figma.com/design/HiuBxbfZC7bsymMJfC83Om/Cinveo","more/cinveo.webp"],
+["Apple product page","Recreating the feel of an Apple launch page with Figma's AI tools","Self-initiated · Web","https://www.figma.com/design/Q1bbcuNJvi0A2WYsHcyqxC/Apple-Redesign","more/apple.webp"],
+["Quality Engineering CA","Trust-led B2B site for a Toronto quality consulting firm","Client · Website","https://quality-engineering.ca/","more/qe.webp"],
+["GOPT World","A personal digital physio for rehab and recovery","Client · Healthcare web app","https://gopt.d-crm.in/","more/gopt.webp"],
+["A1 Medicine","Medicine ordering app, from wireframes to hi-fi","Mobile app","https://www.behance.net/gallery/218903175/A1-Wireframe","more/a1.webp"],
+["Rajasthan Tourism","Itineraries and booking in the colours of Rajasthan","Concept · Web","https://www.behance.net/gallery/199678435/Rajasthan-Tourism-UIUX","more/rajasthan.webp"],
+["Wallet Z","A dark, transaction-first fintech wallet","Mobile app","https://www.behance.net/gallery/202619141/Wallet-Z","more/walletz.webp"],
+["Pawly","Vet visits, vaccines and feeding reminders in one pet app","Mobile app","https://www.behance.net/gallery/209771525/Pawly-Pet-App","more/pawly.webp"],
+["DreamTeam","Property discovery with agent matching","Concept · Web","https://www.behance.net/gallery/211644127/DreamTeam-Real-Estate-UI","more/dreamteam.webp"]
+];
+const D={
+"dancing-numbers":{platform:"Marketing website",audience:"Accountants, small businesses and e-commerce sellers in the US and Canada",
+overview:"Dancing Numbers is a QuickBooks automation product. It lets people import, export and delete data in bulk, and connects QuickBooks to other tools. More than 50,000 people use it, and it has processed over 10 million transactions. As the primary designer, I rebuilt the company website so each kind of customer could quickly see how the product helps them.",
+challenge:"The website had grown into five deeply nested menus. Accountants, small business owners and e-commerce sellers all landed on the same generic story and had to dig for the part meant for them. The free trial and demo, the two actions that matter most, were easy to miss.",
+roles:["Audit of key journeys and a heuristic evaluation","Information architecture and navigation","Homepage and key page design","Figma component library for consistent pages","Design QA with the development team"],
+steps:[["Audit","Walked through the key journeys and ran a heuristic evaluation to find where people got lost."],["Restructure","Rebuilt the information architecture around three audiences and cut five nested menus down to three sections."],["Design","Designed a homepage that says what the product does in one line, then proves it."],["Ship","Built pages from a shared component library and checked every page in design QA."]],
+decisions:[["Say what it does in one line","The hero names the job, a bulk importer, exporter and deleter for QuickBooks, and a diagram shows Excel, CSV and Google Sheets flowing into QuickBooks Online and Desktop. Free trial and demo sit side by side.","shots/dn-1.webp","Homepage hero"],
+["Lead with proof","Right after the hero, a band of numbers (50,000+ active users, 10 million+ transactions, 100,000+ hours saved) answers the question every new visitor has: can I trust this?","shots/dn-2.webp","Proof band"],
+["Three solutions, one clear grid","Bulk operations, custom integrations and conversions each get a card with three plain benefits and their own call to action, so nobody has to read a wall of text.","shots/dn-3.webp","Core solutions"],
+["Speak to each audience","Accountants, small business owners and e-commerce sellers each get their own column showing how they would use bulk import, export and delete.","shots/dn-4.webp","How businesses use Dancing Numbers"]],
+outcome:"Navigation went from five deeply nested menus to three clear sections. Every audience now sees itself on the homepage, and the trial and demo are always one click away."},
+"sleepsia":{platform:"Shopify store, mobile-first",audience:"Indian shoppers with sleep and pain concerns, mostly arriving on their phones",
+overview:"Sleepsia is a Gurgaon-based D2C brand selling memory foam pillows, bedsheets and sleep accessories. It sells on 14+ platforms, including Amazon, Flipkart and Blinkit, so its own store has to give people a reason to buy direct.",
+challenge:"Shoppers usually arrive with a problem, like neck pain or back pain, but the store was organised by product type. The proof that builds trust, reviews, doctor recommendations and materials, sat far down the page, out of sight on mobile.",
+roles:["UX audit of the existing store","Usability study with five shoppers","Navigation and information architecture","Homepage and product page design","Mobile-first layouts"],
+steps:[["Audit","Reviewed the store end to end against common e-commerce usability issues."],["Test","Ran a usability study with five users to see exactly where shoppers got stuck."],["Restructure","Rebuilt navigation around health concerns and cut the top level from seven items to three."],["Redesign","Moved trust signals into the first mobile screen and simplified product pages."]],
+decisions:[["Shop by concern","Next to the usual categories, a Shop by Concern tab lets people start from what hurts: back pain, neck and shoulder pain, or tailbone pain.","shots/sl-2.webp","Shop by concern"],
+["Categories people recognise","Categories use real-life photos, a pillow in a car or a pregnancy pillow in use, so people recognise the right product at a glance.","shots/sl-1.webp","Shop by categories"],
+["Product pages that answer questions","Each product leads with its rating, three plain benefits such as posture and pressure relief, the price and EMI options, before any long description.","shots/sl-3.webp","Featured product"],
+["Trust beyond the store","A clear brand promise and the marketplaces Sleepsia sells on reassure first-time visitors that this is an established brand.","shots/sl-4.webp","Brand promise and marketplaces"]],
+outcome:"Top-level navigation went from seven items to three: Shop by Category, Shop by Concern and Deals. After the redesign, all five test users completed their tasks."},
+"agile-ventures":{platform:"Corporate website",audience:"Enterprise teams looking for certified technology talent and services",
+overview:"Agile Ventures started as an accounting and consulting firm in 2013. Today it runs two businesses: SaaS products for QuickBooks and Salesforce users, and an enterprise professional services practice with six service lines, from AI and data engineering to IT staff augmentation.",
+challenge:"With so many service lines, the old website buried key pages four or more clicks deep. Visitors had to know where to look before they could find anything.",
+roles:["Audit of the site and five competitors","Stakeholder interviews","Information architecture","Visual design of key pages"],
+steps:[["Audit","Reviewed the existing site and five competitors to see how they present many services at once."],["Interview","Talked to stakeholders to understand what each service line needed from the site."],["Restructure","Reorganised the information architecture so every key page is two clicks away."],["Design","Designed scannable service pages with consistent cards, tags and calls to action."]],
+decisions:[["Every service line, one hover away","The Services menu lists all six service lines directly, and the hero repeats them as a list, so nobody has to guess where to click.","shots/ag-1.webp","Services menu and hero"],
+["Everything under one roof","An overview section explains the company in one paragraph, then gives each service line its own card with an explore link.","shots/ag-2.webp","Service lines overview"],
+["Proof in the tags","Cards end with short tags such as platforms, a 48-hour deployment promise or 99% migration accuracy, so the key facts are scannable.","shots/ag-3.webp","Service cards with tags"],
+["Room for specialisms","Deep areas like AI and ML staff augmentation get their own section, with the fields covered shown as simple tiles.","shots/ag-4.webp","AI and ML section"]],
+outcome:"Any key page is now two clicks away, down from four or more."},
+"accountspro-llc":{platform:"Corporate website",audience:"Employers hiring IT and engineering talent, and candidates looking for roles",
+overview:"AccountsPro LLC is an IT staffing firm and part of the Agile Ventures group. It places technology professionals across the US, India and offshore, on contract, contract-to-hire, direct hire or as dedicated teams.",
+challenge:"A staffing site serves two very different visitors at once. Employers want to hire quickly and with confidence, while candidates want to find a role and know what happens next. Mixing both on one page makes it confusing for everyone.",
+roles:["Website design","Homepage structure for two audiences","Hiring journey and solution sections"],
+steps:[["Map","Mapped the employer journey and the candidate journey side by side."],["Structure","Gave each audience its own path from the very first screen."],["Design","Designed the hiring models, industries and trust numbers as clear, scannable sections."]],
+decisions:[["Two audiences, two tracks","Find Talent and Find Work sit side by side, each with four simple steps, so both employers and candidates know exactly what happens next.","shots/llc-1.webp","How it works"],
+["Hiring models, side by side","Contract, contract-to-hire, direct hire and dedicated team are tabs, so employers can compare them without leaving the page.","shots/llc-2.webp","Solutions"],
+["Industries at a glance","Each industry gets a card with the roles placed in it, so a visitor can confirm in seconds that the firm covers their field.","shots/llc-3.webp","Industries"]],
+outcome:"A live site where employers and candidates each find their own path from the first screen."},
+"homies":{platform:"D2C store",audience:"Households across India, and businesses buying in bulk",
+overview:"The Daily Homie, from the Sleepsia family, sells everyday home essentials: cleaning cloths, kitchen tools, comfort products and home fragrance. It sells to households and to businesses such as offices and hotels.",
+challenge:"The store sells lots of small, everyday products. People need to find things fast, buy related items together, and businesses need a separate way to order in bulk.",
+roles:["Store design","Catalogue structure","Homepage, combos and bulk order sections"],
+steps:[["Organise","Grouped the catalogue by part of the home instead of by product type."],["Bundle","Designed combos that bring related products into one purchase."],["Separate","Gave bulk buyers their own clear path."]],
+decisions:[["Shop by part of the home","Cleaning and care, kitchen and dining, comfort, wrapping and home fragrance each get a large photo card, so people shop the way they think about their home.","shots/hm-1.webp","Made for every part of home"],
+["Smart combos","Kitchen and home comfort bundles bring related products together with one price and one button, making it easy to buy more in a single order.","shots/hm-2.webp","Smart combos"],
+["A path for businesses","Homies for Business has its own bold section and call to action, so offices and hotels can start a bulk order without searching.","shots/hm-3.webp","Bulk orders"]],
+outcome:"A live store where households and businesses each have a clear way to shop."},
+"accountspro":{platform:"Services website (WordPress)",audience:"Businesses and accounting professionals using QuickBooks or Sage",
+overview:"AccountsPro is a New York firm that supports businesses on QuickBooks and Sage, from setup and migration to fixing errors, with round-the-clock help.",
+challenge:"People usually arrive with one specific problem, like a QuickBooks error or a stuck migration, but they had to hunt through a long list of services to find the right help.",
+roles:["Information architecture","Website design","Homepage and service pages"],
+steps:[["Group","Restructured services into problem-first groups: QuickBooks, Sage, Error Resolution and Migration."],["Surface","Put the 24/7 support offer on the homepage, where worried visitors see it first."],["Design","Designed clear solution cards and service pages for a WordPress build."]],
+decisions:[["Solutions by software","QuickBooks Desktop, Premier and Enterprise each get a card with their key features, so people can find their version straight away.","shots/ap-1.webp","Solutions by software"],
+["Support up front","24/7 support and flexible service delivery are explained clearly, because people with a broken accounting system want to know help is close.","shots/ap-2.webp","Why choose AccountsPro"],
+["Start from the problem","Error resolution has its own section for QuickBooks and Sage, so visitors can go straight from the error they have to the help they need.","shots/ap-3.webp","Error resolution"]],
+outcome:"Visitors can go straight from the problem they have to the service that fixes it."}
+};
+const art=p=>p.img?`<img src="${p.img}" alt="${p.title} preview">`:p.thumb;
+const card=p=>`<a class="card" href="#${p.id}"><div class="thumb" style="background:${p.c}">${art(p)}<span class="arrow">↗</span></div><h3>${p.title}</h3><p>${p.short}</p></a>`;
+document.getElementById('grid').innerHTML=P.map(card).join('');
+document.getElementById('more2').innerHTML=M.map(m=>`<a class="mc${m[5]?' wide':''}" href="${m[3]}" target="_blank" rel="noopener"><div class="mc-cov"><img src="${m[4]}" alt="${m[0]} cover" loading="lazy"><span class="arrow">↗</span></div><p class="mc-tag">${m[2]}</p><h3>${m[0]}</h3><p class="mc-line">${m[1]}</p></a>`).join('');
+const A=[["art1.jpg","Line drawing of a couple, You are my good days"],["art2.jpg","Line drawing of a hug on red paper, like the night hugs the moon"],["art3.jpg","Sketch titled POV he loves you in bindi"],["art4.jpg","Soft pastel sunset over a river"],["art5.jpg","Hand lettering, Life is art, live yours in color"],["art6.jpg","Sketch of a girl, talk a little nicer to yourself today"],["art7.jpg","Abstract face in bright markers"],["art8.jpg","Hand lettering, being creative isn't a hobby, it's a way of life"],["art9.jpg","Heart made of I love you in many languages"]];
+document.getElementById('art').innerHTML=A.map(a=>`<figure class="piece"><img src="${a[0]}" alt="${a[1]}" loading="lazy"></figure>`).join('');
+const bey=document.getElementById('beyond');
+const L=[["Coffee + a good book = reset",5],["Always chasing sunsets",11],["Diwali, done by hand",6],["All smiles",9],["Silly us",13],["Night out",14]];
+const rot=[-1.4,1,-0.8,1.2,-1,1.4,0.8,-1.2,1,-1.4,1.2,-0.8];
+const life=document.getElementById('life'),abm=document.getElementById('aboutme');
+
+const home=document.getElementById('home'),cs=document.getElementById('case');
+const shot=(src,cap)=>`<figure class="shot"><div class="frame"><i></i><i></i><i></i></div><img src="${src}" alt="${cap}"><figcaption>${cap}</figcaption></figure>`;
+const caseHTML=(p,i)=>{const n=P[(i+1)%P.length],d=D[p.id];return `<div class="wrap">
+<a class="back" href="#work">← All work</a>
+<p class="kick">${p.tags}</p><h1>${p.title}<span class="red">.</span></h1><p class="intro mute">${p.line}</p>
+<dl class="meta"><div><dt>Role</dt><dd>${p.role.replace(/\.$/,'')}</dd></div><div><dt>Platform</dt><dd>${d.platform}</dd></div><div><dt>Audience</dt><dd>${d.audience}</dd></div><div><dt>Live site</dt><dd><a class="ul" href="${p.link}">${p.link.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'')} ↗</a></dd></div></dl>
+<div class="hero-img">${art(p)}</div>
+<div class="cstats">${p.stats.map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
+<section class="cs"><h2>Overview</h2><div><p>${d.overview}</p></div></section>
+<section class="cs"><h2>The challenge</h2><div><p>${d.challenge}</p></div></section>
+<section class="cs"><h2>My role</h2><div><ul class="ticks">${d.roles.map(r=>`<li>${r}</li>`).join('')}</ul></div></section>
+<section class="cs"><h2>How I approached it</h2><div><ol class="steps" style="--n:${d.steps.length===4?2:d.steps.length}">${d.steps.map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ol></div></section>
+<section class="decs"><h2>Key design decisions</h2>${d.decisions.map((x,k)=>`<article class="dec${k%2?' flip':''}">${shot(x[2],x[3])}<div><h3>${x[0]}</h3><p>${x[1]}</p></div></article>`).join('')}</section>
+<section class="cs out"><h2>The outcome</h2><div><p>${d.outcome}</p><a class="btn" href="${p.link}">See it live ↗</a></div></section>
+<div class="next"><a class="back" href="#work">← All work</a><a class="btn" href="#${n.id}">Next: ${n.title} →</a></div></div>`};
+const links=[...document.querySelectorAll('.links a')];
+const show=()=>{const id=location.hash.slice(1);if(id==='contact'||id==='top'){const el=document.getElementById(id);if(id==='top'&&!home.hidden){el.scrollIntoView()}else if(id==='contact'){el.scrollIntoView()}else{window.scrollTo(0,0)}return}const i=P.findIndex(x=>x.id===id);
+  if(id==='beyond'||id==='life'||id==='about-me'){home.hidden=true;cs.hidden=true;bey.hidden=id!=='beyond';life.hidden=id!=='life';abm.hidden=id!=='about-me';window.scrollTo(0,0);requestAnimationFrame(()=>window.__rvLay&&window.__rvLay());links.forEach(a=>a.classList.toggle('on',a.hash==='#'+id));return}
+  bey.hidden=true;life.hidden=true;abm.hidden=true;
+  if(i>-1){cs.innerHTML=caseHTML(P[i],i);home.hidden=true;cs.hidden=false;window.scrollTo(0,0);links.forEach(a=>a.classList.toggle('on',a.hash==='#work'));}
+  else{const was=home.hidden;home.hidden=false;cs.hidden=true;links.forEach((a,k)=>a.classList.toggle('on',id?a.hash==='#'+id&&k===links.findIndex(l=>l.hash==='#'+id):k===0));
+    if(was){requestAnimationFrame(()=>{const el=id&&document.getElementById(id);el?el.scrollIntoView():window.scrollTo(0,0)})}}};
+{const body=document.getElementById('rvBody'),svg=document.getElementById('rvSvg'),sec=document.getElementById('railv'),tix=document.getElementById('rvTix'),ns=document.getElementById('nextStop'),d8=document.getElementById('dots8'),can=document.getElementById('rvCan'),cx0=can.getContext('2d');
+const sts=[...document.querySelectorAll('#rvSt .vs')],names=sts.map(x=>x.dataset.n);
+d8.innerHTML=sts.map(()=>'<i></i>').join('');const dots=[...d8.children];
+const P=['rvBank','rvTies','rvRail','rvM1','rvM2'].map(id=>document.getElementById(id));let pts=[],sy=[],gap=0,mob=false;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- tiny stacked-slice 3D renderer ---------- */
+const NV='#0f1a38';
+const mix=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+const Bx=(x,y,w,d,z,h,c,o={})=>({t:'b',x,y,w,d,z,h,c,...o}),Cy=(x,y,r,z,h,c,o={})=>({t:'c',x,y,r,z,h,c,...o});
+const arc=t=>Math.sqrt(Math.max(0,1-(2*t-1)**2)),dome=t=>Math.sqrt(Math.max(0,1-t*t)),ball=t=>.15+.85*arc(t);
+const prep=ps=>{ps.forEach(p=>{p.sh=[.34,.24,.14,.06].map(f=>mix(p.c,NV,f));p.tp=p.top||mix(p.c,'#ffffff',.12)});ps.maxZ=Math.max(...ps.map(p=>p.z+p.h));return ps};
+const rr=(c,x,y,w,h,r)=>{c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
+const path=(c,p,t)=>{c.beginPath();c.save();c.translate(p.x,p.y);if(p.rot)c.rotate(p.rot);
+ if(p.t==='b'){const w=Math.max(.1,p.w*(p.wfn?p.wfn(t):1)),d=Math.max(.1,p.d*(p.dfn?p.dfn(t):1));rr(c,-w/2,-d/2,w,d,Math.min(p.r||0,w/2,d/2))}
+ else{const r=Math.max(.1,p.r*(p.rfn?p.rfn(t):1));if(p.sides){for(let i=0;i<p.sides;i++){const a=i/p.sides*6.2832;c[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}c.closePath()}else c.arc(0,0,r,0,6.2832)}
+ c.restore()};
+function draw(c,ps,o){const D=o.D,s=o.s,sq=o.sq,co=Math.cos(o.ang),sn=Math.sin(o.ang);
+ const lim=o.g==null?ps.maxZ:ps.maxZ*o.g;
+ const T=z=>c.setTransform(D*s*co,D*s*sq*sn,-D*s*sn,D*s*sq*co,D*o.x,D*(o.y-z*o.k*s));
+ c.lineJoin='round';
+ // outline pass
+ c.fillStyle=NV;c.strokeStyle=NV;c.lineWidth=3.2/s;
+ for(let z=0;z<lim;z++){T(z);for(const p of ps){if(z<p.z||z>=p.z+p.h||p.no)continue;path(c,p,(z-p.z)/p.h);c.fill();c.stroke()}}
+ // colour pass
+ for(let z=0;z<lim;z++){T(z);for(const p of ps){if(z<p.z||z>=p.z+p.h)continue;const rel=z-p.z,t=rel/p.h,top=z>=Math.min(p.z+p.h,lim)-1;
+  path(c,p,t);c.fillStyle=top?p.tp:p.sh[Math.min(3,Math.floor(t*4))];c.fill();
+  if(p.win&&!top){const fl=p.fl||12,m=rel%fl;if(m>fl*.32&&m<fl*.8&&rel<p.h-3){c.setLineDash(p.dash||[5,4]);c.strokeStyle=p.win;c.lineWidth=1.8/s;c.stroke();c.setLineDash([])}}
+  if(top&&!p.no){c.strokeStyle=NV;c.lineWidth=1.1/s;c.stroke()}}}
+ c.setTransform(1,0,0,1,0,0)}
+const proj=(o,lx,ly,z)=>{const co=Math.cos(o.ang),sn=Math.sin(o.ang);return[o.x+o.s*(lx*co-ly*sn),o.y+o.s*o.sq*(lx*sn+ly*co)-z*o.k*o.s]};
+/* ---------- the train ---------- */
+const wheels=xs=>xs.flatMap(x=>[Bx(x,-13.5,13,3,0,11,'#2a3350',{r:5}),Bx(x,13.5,13,3,0,11,'#2a3350',{r:5})]);
+const ENG=prep([...wheels([-22,0,20]),Bx(4,0,80,26,3,4,NV,{r:3}),
+ Bx(-21,0,28,28,7,26,'#8a0f0f',{win:'#b0e0e6',fl:26,dash:[7,4],r:3}),Bx(-21,0,34,32,33,3,NV,{r:4}),
+ Bx(12,0,42,22,7,20,'#b3171b',{dfn:t=>.25+.75*arc(t),r:4}),Bx(12,0,3,23,7,20,'#ffd23f',{dfn:t=>.25+.78*arc(t)}),
+ Cy(25,0,5,24,14,NV,{rfn:t=>t>.72?1.45:1}),Cy(6,0,5.5,25,5,'#ffd23f',{rfn:dome}),
+ Bx(35,0,4,9,16,7,'#fff6c9',{r:2}),Bx(41,0,8,24,3,6,'#ffd23f',{wfn:t=>1-t*.5})]);
+const car=col=>prep([...wheels([-20,20]),Bx(0,0,62,24,3,4,NV,{r:3}),
+ Bx(0,0,58,26,7,20,col,{win:'#fcf8f3',fl:20,dash:[8,5],r:5}),Bx(0,0,60,28,27,5,col,{dfn:t=>1-t*t*.45,r:6,top:mix(col,'#ffffff',.35)})]);
+const TR=[ENG,car('#ffd46b'),car('#f6a8c9')];
+const av=new Image();av.src='favicon-180.png';
+let smoke=[],cur=-1,tgt=0,last=0,lastPuff=0,run=false,origin=[0,0];
+/* ---------- the station sculptures ---------- */
+const tree=(x,y,s=1)=>[Cy(x,y,2.4*s,4,10*s,'#8b5a2b'),Cy(x,y,12*s,12*s,22*s,'#3fa564',{rfn:ball})];
+const lawn=(c='#bfe3c6',w=176,d=122)=>Bx(0,0,w,d,0,5,c,{r:16});
+const SC=[
+ // 1 KV2 Jaipur: school with tower, tricolour and a school bus
+ [lawn(),Bx(0,-14,138,46,5,34,'#f6e7c8',{win:'#6fb3c0',fl:13}),Bx(0,-14,144,52,39,4,'#c0392b',{r:2}),
+  Bx(0,-14,32,32,5,54,'#f6e7c8',{win:'#6fb3c0',fl:13}),Bx(0,-14,38,38,59,16,'#c0392b',{wfn:t=>1-t*.95,dfn:t=>1-t*.95}),
+  Bx(0,14,24,10,5,18,'#8a0f0f'),Bx(58,40,3,3,5,66,'#545966'),Bx(69,40,20,2,59,4,'#ff9933'),Bx(69,40,20,2,55,4,'#ffffff'),Bx(69,40,20,2,51,4,'#138808'),
+  Bx(-34,42,38,17,7,13,'#ffd23f',{win:NV,fl:13,dash:[5,3],r:3}),...wheels([-46,-22]).map(w=>({...w,y:w.y>0?50:34,z:5,h:7})),...tree(-74,32),...tree(-62,-48,.8)],
+ // 2 Subodh College: pink-city college with portico and dome
+ [lawn('#ead9c6'),Bx(0,-16,132,48,5,32,'#e8907a',{win:'#fff1e6',fl:11}),...[-3,-2,-1,0,1,2,3].map(i=>Cy(i*16,17,3.5,5,28,'#fff1e6')),
+  Bx(0,17,120,16,33,4,'#fff1e6'),Bx(0,17,64,16,37,11,'#e8907a',{wfn:t=>1-t*.9}),Cy(0,-16,17,37,9,'#fff1e6',{win:'#e8907a',fl:9,dash:[3,3]}),
+  Cy(0,-16,17,46,18,'#e8907a',{rfn:dome}),Cy(0,-16,2,63,9,'#ffd23f',{rfn:t=>t>.7?1.8:1}),
+  ...[-56,56].flatMap(x=>[Cy(x,-16,8,37,6,'#fff1e6',{sides:8}),Cy(x,-16,8,43,10,'#e8907a',{rfn:dome})]),...tree(-70,40,.8),...tree(70,40,.8)],
+ // 3 iRasus Tech: glass office, solar roof, EV chargers and an EV
+ [lawn('#cfe7d6'),Bx(-22,-14,78,62,5,66,'#8fbfe3',{win:'#eef9ff',fl:11,dash:[6,3]}),Bx(-22,-14,82,66,71,4,NV,{r:2}),
+  Bx(-36,-26,22,16,75,3,'#1f4e9c'),Bx(-8,-26,22,16,75,3,'#1f4e9c'),Bx(-36,-2,22,16,75,3,'#1f4e9c'),Bx(-8,-2,22,16,75,3,'#1f4e9c'),
+  Bx(44,2,7,6,5,22,'#2ecc71',{r:2}),Bx(44,34,7,6,5,22,'#2ecc71',{r:2}),
+  Bx(66,2,32,17,7,9,'#ffffff',{r:5}),Bx(64,2,17,15,16,7,'#b0e0e6',{r:4}),Bx(66,34,32,17,7,9,'#8a0f0f',{r:5}),Bx(64,34,17,15,16,7,'#b0e0e6',{r:4}),
+  ...wheels([56,76]).map(w=>({...w,y:w.y>0?11:-7,z:5,h:6})),...tree(-74,44,.8)],
+ // 4 UI/UX Junction: giant pencil, Figma blocks and a signal
+ [lawn('#ead7ff'),Cy(-30,4,12,5,9,'#f6a8c9',{sides:6}),Cy(-30,4,12,14,7,'#c0c7d1',{sides:6}),Cy(-30,4,12,21,52,'#ffd23f',{sides:6}),
+  Cy(-30,4,12,73,15,'#f1c27d',{sides:6,rfn:t=>1-t*.72}),Cy(-30,4,3.4,88,6,NV,{rfn:t=>1-t*.9}),
+  Cy(26,-26,9,5,20,'#f24e1e'),Cy(44,-26,9,5,20,'#ff7262'),Cy(26,-8,9,5,20,'#a259ff'),Cy(44,-8,9,5,20,'#1abcfe'),Cy(26,10,9,5,20,'#0acf83'),
+  Bx(64,38,3,3,5,52,'#545966'),Bx(64,38,9,7,55,18,NV,{r:2}),Cy(64,38,3,73,3,'#2ecc71'),...tree(-72,-34,.75)],
+ // 5 MCA: building wearing a graduation cap
+ [lawn('#d6def5'),Bx(0,-10,124,56,5,38,'#cfd8f0',{win:'#5b7bd5',fl:12}),Bx(0,26,56,16,5,5,'#ffffff'),Bx(0,24,46,10,10,4,'#ffffff'),
+  Cy(0,-10,19,43,10,NV),Bx(0,-10,62,62,53,4,NV,{rot:.785}),Cy(0,-10,3,57,3,'#ffd23f'),Bx(40,-10,2,2,36,18,'#ffd23f'),Cy(40,-10,4,32,5,'#ffd23f',{rfn:t=>1-t*.6}),
+  ...tree(-72,38,.8),...tree(70,40,.7)],
+ // 6 Dancing Numbers, Gurugram: glass tower with green fins
+ [lawn('#dfe7e2',170,118),Bx(0,0,116,84,5,16,'#e9eef0',{win:'#7fb7c9',fl:16}),Bx(-12,-6,56,56,21,100,'#7fb7c9',{win:'#e6f8ff',fl:10,dash:[4,3]}),
+  ...[[-1,-1],[1,-1],[-1,1],[1,1]].map(([a,b])=>Bx(-12+a*28,-6+b*28,6,6,21,102,'#048222')),Bx(-12,-6,62,62,121,6,'#048222',{r:2}),
+  Cy(-12,-6,1.6,127,20,'#545966'),Bx(40,22,34,34,21,48,'#a9cfd9',{win:'#ffffff',fl:10,dash:[4,3]}),Bx(40,22,38,38,69,4,'#048222'),...tree(-70,42,.7)],
+ // 7 Google UX certificate: podium blocks, trophy and a scroll
+ [Cy(0,0,74,0,6,'#eef0f3'),Bx(-34,4,30,30,6,18,'#34a853',{r:3}),Bx(0,4,30,30,6,32,'#4285f4',{r:3}),Bx(34,4,30,30,6,24,'#ea4335',{r:3}),
+  Cy(0,4,9,38,4,'#d4a017'),Cy(0,4,3,42,9,'#d4a017'),Cy(0,4,13,51,18,'#ffd23f',{rfn:t=>.45+.55*Math.sqrt(t)}),
+  Bx(-8,46,44,11,6,11,'#ffffff',{dfn:ball,r:4}),Bx(-8,46,5,12,6,11,'#fbbc05',{dfn:ball})],
+ // 8 Next stop: a project under construction, with a crane
+ [lawn('#f1e4d0'),...[[-1,-1],[1,-1],[-1,1],[1,1]].map(([a,b])=>Bx(-14+a*34,6+b*24,5,5,5,58,'#9aa3b5')),
+  Bx(-14,6,78,56,27,3,'#c8ced8'),Bx(-14,6,78,56,49,3,'#c8ced8',{wfn:t=>.6}),Bx(56,-34,7,7,5,108,'#ffd23f',{win:NV,fl:8,dash:[2,4]}),
+  Bx(30,-34,96,5,113,5,'#ffd23f'),Bx(84,-34,12,9,107,7,NV),Bx(6,-34,1.2,1.2,72,41,NV),Bx(6,-34,14,11,62,10,'#8a0f0f',{r:2}),
+  Cy(-66,40,6,5,13,'#ff8f4a',{rfn:t=>1-t*.8}),Cy(-50,46,6,5,13,'#ff8f4a',{rfn:t=>1-t*.8})]
+].map(prep);
+const INFO=[["Kendriya Vidyalaya No. 2","School · Class 1 to 12"],["SS Jain Subodh PG College","BCA · CGPA 8.6"],["iRasus Technologies","EV tech · first job"],["UI/UX Junction","Change of line · 10+ products"],["SS Jain Subodh PG College","MCA · CGPA 9.4"],["Dancing Numbers","Gurugram · 50,000+ users"],["Google UX Design","Certificate · Dec 2024"],["Your company?","Under construction · let's build"]];
+const BL=sts.map((st,i)=>{const el=document.createElement('div');el.className='vb';el.setAttribute('aria-hidden','true');
+ el.innerHTML=`<canvas></canvas><p class="vb-tag"><b>${INFO[i][0]}</b><span>${INFO[i][1]}</span></p>`;
+ return {el,c:el.querySelector('canvas'),ps:SC[i],g:0,go:0,ang:-.55,dirty:true,i}});
+const BW=300,BH=262;
+const sizeB=b=>{const D=Math.min(2,devicePixelRatio||1),w=mob?130:BW,h=mob?118:BH;b.c.width=w*D;b.c.height=h*D;b.c.style.width=w+'px';b.c.style.height=h+'px';b.D=D;b.w=w;b.h=h;b.dirty=true};
+const drawB=b=>{const x=b.c.getContext('2d');x.clearRect(0,0,b.c.width,b.c.height);if(b.g<=0.001){x.setTransform(b.D,0,0,b.D,0,0);x.setLineDash([4,5]);x.strokeStyle='rgba(15,26,56,.28)';x.lineWidth=1.5;x.beginPath();x.ellipse(b.w/2,b.h*.7,b.w*.3,b.w*.3*.6,0,0,6.2832);x.stroke();x.setLineDash([]);x.setTransform(1,0,0,1,0,0);return}
+ const s=mob?(innerWidth<761?.5:.64):1.1,e=b.g<1?1-Math.pow(1-b.g,3):1;
+ x.setTransform(b.D,0,0,b.D,0,0);x.fillStyle='rgba(15,26,56,.14)';x.beginPath();x.ellipse(b.w/2,b.h*.7+6*s,96*s,60*s,0,0,6.2832);x.fill();
+ draw(x,b.ps,{D:b.D,s,sq:.58,k:1,ang:b.ang,x:b.w/2,y:b.h*.7,g:e})};
+/* ---------- layout ---------- */
+const lay=()=>{if(!body.offsetParent)return;document.documentElement.style.setProperty('--navh',document.querySelector('nav').offsetHeight+'px');
+const W=body.clientWidth;mob=innerWidth<1100;const top0=mob?70:110;
+const xs=i=>mob?(i%2?62:30):(i%2?W*.64:W*.36);
+const cw=mob?Math.min(W-100,640):Math.min(400,W*.36-70);
+sts.forEach((st,i)=>{st.style.setProperty('--cw',cw+'px');st.classList.toggle('right',!mob&&i%2===1);const b=BL[i];sizeB(b);
+ if(mob){const card=st.querySelector('.vcard');if(b.el.parentNode!==card)card.prepend(b.el);b.el.classList.add('in');b.el.style.left=b.el.style.top=''}
+ else{if(b.el.parentNode!==body)body.appendChild(b.el);b.el.classList.remove('in')}});
+const hs=sts.map(st=>st.offsetHeight);let yy=top0;
+const anchors=sts.map((st,i)=>{if(i)yy+=Math.max(mob?300:460,hs[i-1]+(mob?70:150));return [xs(i),yy]});
+gap=(anchors[anchors.length-1][1]-top0)/(sts.length-1);
+sts.forEach((st,i)=>{const [x,y]=anchors[i];st.style.top=(y-60)+'px';
+ if(mob){st.style.left='92px'}else if(i%2===0){st.style.left=Math.max(0,x-70-cw)+'px'}else{st.style.left=(x+70)+'px'}
+ if(!mob){const b=BL[i],bx=i%2?x-228:x+228;b.el.style.left=Math.min(W-BW/2,Math.max(BW/2,bx))-BW/2+'px';b.el.style.top=(y-BH*.72)+'px'}});
+const H=anchors[anchors.length-1][1]+hs[hs.length-1]+(mob?60:120);body.style.height=H+'px';
+let d='M'+(mob?46:W*.5)+' 0';let px=mob?46:W*.5,py=0;
+anchors.forEach(([x,y])=>{const m=(y-py)/2;d+=` C${px} ${py+m} ${x} ${y-m} ${x} ${y}`;px=x;py=y});
+d+=` C${px} ${py+120} ${px} ${H-60} ${px} ${H-20}`;
+P.forEach(p=>p.setAttribute('d',d));svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('preserveAspectRatio','none');
+const p=P[2],L=p.getTotalLength();pts=[];for(let l=0;l<=L;l+=3){const q=p.getPointAtLength(l);pts.push([q.x,q.y])}
+sy=anchors.map(a=>a[1]);
+const D=Math.min(2,devicePixelRatio||1),cs=mob?340:460;can.width=cs*D;can.height=cs*D;can.style.width=can.style.height=cs+'px';can.D=D;can.cs=cs;
+tick();kick()};
+const at=(idx)=>{idx=Math.max(1,Math.min(pts.length-2,idx));const a=pts[idx-1],b=pts[idx+1],c=pts[idx];return [c[0],c[1],Math.atan2(b[1]-a[1],b[0]-a[0])]};
+/* ---------- scroll: work out where the train should be ---------- */
+const tick=()=>{if(!body.offsetParent||!pts.length)return;const r=body.getBoundingClientRect();const ty=innerHeight*.55-r.top;
+let lo=0,hi=pts.length-1;while(lo<hi){const m=(lo+hi)>>1;if(pts[m][1]<ty)lo=m+1;else hi=m}
+tgt=lo;if(cur<0||RM)cur=lo;
+const cy=pts[Math.max(0,Math.min(pts.length-1,lo))][1];let k=-1;sy.forEach((y,i)=>{if(cy>=y-gap*.35)k=i});
+const lastI=sts.length-1;sts.forEach((st,i)=>{const here=i===k&&(Math.abs(cy-sy[i])<gap*.45||i===lastI);st.classList.toggle('here',here);st.classList.toggle('past',i<k);
+ const b=BL[i];b.el.classList.toggle('on',i<=k);b.go=i<=k?1:0;b.spin=here;if(b.go&&b.g<1||!b.go&&b.g>0)b.dirty=true});
+const hereI=sts.findIndex(x=>x.classList.contains('here'));const nxt=Math.min(sts.length-1,k+1);
+ns.textContent=hereI>=0?(hereI===sts.length-1?'You are here':'Now at '+names[hereI]):names[Math.max(0,nxt)];
+dots.forEach((d,i)=>d.classList.toggle('on',i<=Math.max(0,k)));
+const sr=sec.getBoundingClientRect();tix.classList.toggle('show',sr.top<innerHeight*.5&&sr.bottom>innerHeight*.85);kick()};
+/* ---------- animation loop (runs only while the railway is on screen) ---------- */
+const frame=now=>{const dt=Math.min(.05,(now-(last||now))/1000);last=now;
+ if(!pts.length||!body.offsetParent){run=false;return}
+ const moving=Math.abs(tgt-cur)>.5;cur+=(tgt-cur)*Math.min(1,dt*7);
+ const D=can.D,cs=can.cs,s=mob?.7:1.15,sp=mob?20:30,c=cx0;
+ const base=Math.max(Math.round(cur),2*sp+(mob?14:18));const cars=[0,1,2].map(k=>{const [x,y,a]=at(base-k*sp);return {x,y,a,ps:TR[k],k}});
+ origin=[Math.round(cars[1].x-cs/2),Math.round(cars[1].y-cs/2)];can.style.transform=`translate(${origin[0]}px,${origin[1]}px)`;
+ c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,can.width,can.height);
+ const bob=moving&&!RM?Math.sin(now/70)*.6:0;
+ const os=cars.map(q=>({D,s,sq:1,k:.72,ang:q.a,x:q.x-origin[0],y:q.y-origin[1]+(q.k?bob:-bob),q}));
+ // soft shadow
+ c.setTransform(D,0,0,D,0,0);c.fillStyle='rgba(15,26,56,.16)';os.forEach(o=>{c.save();c.translate(o.x+5*s,o.y+7*s);c.rotate(o.ang);c.beginPath();rr(c,-40*s,-15*s,80*s,30*s,12*s);c.fill();c.restore()});
+ [...os].sort((a,b)=>a.y-b.y).forEach(o=>{draw(c,o.q.ps,o);
+  if(o.q.k===0){// engine: chimney smoke + the driver
+   const [hx,hy]=proj(o,-21,0,41);c.setTransform(D,0,0,D,0,0);const r=12.5*s;
+   c.fillStyle='#fcf8f3';c.strokeStyle=NV;c.lineWidth=2.4*s;c.beginPath();c.arc(hx,hy-r*.35,r,0,6.2832);c.fill();
+   if(av.complete&&av.naturalWidth){c.save();c.beginPath();c.arc(hx,hy-r*.35,r-1,0,6.2832);c.clip();c.drawImage(av,hx-r,hy-r*1.35,r*2,r*2);c.restore()}
+   c.beginPath();c.arc(hx,hy-r*.35,r,0,6.2832);c.stroke();
+   if(!RM&&now-lastPuff>(moving?90:420)){lastPuff=now;const [sx,sy2]=proj(o,25,0,40);smoke.push({x:sx+origin[0],y:sy2+origin[1],r:(moving?6:4.5)*s,a:1,vx:(Math.random()-.5)*12,vy:-(moving?34:20)*s})}}});
+ // smoke
+ c.setTransform(D,0,0,D,0,0);smoke=smoke.filter(p=>p.a>0.02);
+ smoke.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=dt*14*s;p.a-=dt*.75;c.globalAlpha=Math.max(0,p.a)*.85;c.fillStyle='#e8ecf2';c.strokeStyle='rgba(15,26,56,.45)';c.lineWidth=1.2;c.beginPath();c.arc(p.x-origin[0],p.y-origin[1],p.r,0,6.2832);c.fill();c.stroke()});c.globalAlpha=1;
+ // sculptures: grow when reached, turn slowly while you are at that stop
+ BL.forEach(b=>{const r=b.c.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)return;
+  if(b.go&&b.g<1){b.g=RM?1:Math.min(1,b.g+dt*1.25);b.dirty=true}else if(!b.go&&b.g>0){b.g=Math.max(0,b.g-dt*2);b.dirty=true}
+  if(b.spin&&!RM&&b.g>=1){b.ang+=dt*.45;b.dirty=true}
+  if(b.dirty){drawB(b);b.dirty=false}});
+ const sr=sec.getBoundingClientRect();if(sr.bottom>0&&sr.top<innerHeight)requestAnimationFrame(frame);else{run=false;last=0}};
+const kick=()=>{if(run||!pts.length)return;run=true;last=0;requestAnimationFrame(frame)};
+addEventListener('scroll',tick,{passive:true});addEventListener('resize',lay);av.onload=kick;window.__rvLay=lay;lay()}
+window.addEventListener('hashchange',show);show();
+const W=["Fewer clicks, calmer minds.","Design with the build in mind.","Every state deserves a design.","If you notice the UI, I'm not done.","Data should read like a sentence."];
+let wi=0;const bud=document.getElementById('buddy'),say=document.getElementById('say');
+document.getElementById('wbtn').addEventListener('click',()=>{say.textContent=W[wi++%W.length];bud.classList.add('blink');setTimeout(()=>bud.classList.remove('blink'),160)});
+}
+</script>
+</body>
+</html>
