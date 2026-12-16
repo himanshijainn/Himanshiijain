@@ -115,6 +115,7 @@ section{padding:clamp(48px,6vw,88px) 0}
 .card h3{margin-top:20px;font-size:clamp(22px,2vw,26px)}
 .card p{color:var(--mute);margin-top:6px;font-size:16px}
 .thumb>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bf{width:64%;margin-top:-4%;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 22px 40px -22px rgba(15,26,56,.5),0 0 0 1px rgba(15,26,56,.06);transition:transform .3s}.card:hover .bf{transform:scale(1.03)}.bf .bb{height:22px;display:flex;gap:6px;align-items:center;padding:0 11px;background:#f7f5f2}.bf .bb i{width:8px;height:8px;border-radius:50%;background:#ff6159}.bf .bb i:nth-child(2){background:#ffbd2e}.bf .bb i:nth-child(3){background:#28c941}.bf img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:left top}.more3{margin-top:24px}
 /* other work */
 .more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;border-top:1px solid var(--line)}
 .more a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:18px 4px;border-bottom:1px solid var(--line);text-decoration:none}
@@ -461,7 +462,7 @@ figure{margin:0}
     <h1>Where I play with ideas<span class="red">.</span></h1>
     <p class="lead">Concepts, client sites and side projects that didn't fit on the home page, plus a few pages from my sketchbook.</p>
     <h2 class="bh">More case studies<span class="red">.</span></h2>
-    <div class="more2" id="more2"></div>
+    <div class="grid more3" id="more2"></div>
     <h2 class="bh">From my sketchbook<span class="red">.</span></h2>
     <p class="mute" style="margin-top:8px">When I step away from Figma, I pick up pens, pastels and markers.</p>
     <div class="art" id="art"></div>
@@ -610,19 +611,7 @@ problem:"AccountsPro is a New York firm that supports businesses on QuickBooks a
 process:["Restructured the services into problem-first groups: QuickBooks, Sage, Error Resolution and Migration.","Put the 24/7 support offer on the homepage, where worried visitors see it first.","Designed the site for a WordPress build."],
 outcome:"Visitors can go straight from the problem they have to the service that fixes it."}
 ];
-const M=[
-["Deep Portfolio","Five deep-dive case studies, each documented with the real brand colours, type and spacing of the product","5 case studies · Brand audits","https://hjcasestudy.netlify.app/","more/deep.webp",1],
-["Havyn","Luxury PG discovery and booking, designed trust-first","Concept · Web","https://www.figma.com/design/cIp2rzcnY2bZiUs9DNSY2n/Havyn-Demo","more/havyn.webp"],
-["Cinevo","A simpler way to discover, book and experience movies","Concept · Mobile app","https://www.figma.com/design/HiuBxbfZC7bsymMJfC83Om/Cinveo","more/cinveo.webp"],
-["Apple product page","Recreating the feel of an Apple launch page with Figma's AI tools","Self-initiated · Web","https://www.figma.com/design/Q1bbcuNJvi0A2WYsHcyqxC/Apple-Redesign","more/apple.webp"],
-["Quality Engineering CA","Trust-led B2B site for a Toronto quality consulting firm","Client · Website","https://quality-engineering.ca/","more/qe.webp"],
-["GOPT World","A personal digital physio for rehab and recovery","Client · Healthcare web app","https://gopt.d-crm.in/","more/gopt.webp"],
-["A1 Medicine","Medicine ordering app, from wireframes to hi-fi","Mobile app","https://www.behance.net/gallery/218903175/A1-Wireframe","more/a1.webp"],
-["Rajasthan Tourism","Itineraries and booking in the colours of Rajasthan","Concept · Web","https://www.behance.net/gallery/199678435/Rajasthan-Tourism-UIUX","more/rajasthan.webp"],
-["Wallet Z","A dark, transaction-first fintech wallet","Mobile app","https://www.behance.net/gallery/202619141/Wallet-Z","more/walletz.webp"],
-["Pawly","Vet visits, vaccines and feeding reminders in one pet app","Mobile app","https://www.behance.net/gallery/209771525/Pawly-Pet-App","more/pawly.webp"],
-["DreamTeam","Property discovery with agent matching","Concept · Web","https://www.behance.net/gallery/211644127/DreamTeam-Real-Estate-UI","more/dreamteam.webp"]
-];
+
 const D={
 "dancing-numbers":{platform:"Marketing website",audience:"Accountants, small businesses and e-commerce sellers in the US and Canada",
 overview:"Dancing Numbers is a QuickBooks automation product. It lets people import, export and delete data in bulk, and connects QuickBooks to other tools. More than 50,000 people use it, and it has processed over 10 million transactions. As the primary designer, I rebuilt the company website so each kind of customer could quickly see how the product helps them.",
@@ -685,7 +674,7 @@ outcome:"Visitors can go straight from the problem they have to the service that
 const art=p=>p.img?`<img src="${p.img}" alt="${p.title} preview">`:p.thumb;
 const card=p=>`<a class="card" href="#${p.id}"><div class="thumb" style="background:${p.c}">${art(p)}<span class="arrow">↗</span></div><h3>${p.title}</h3><p>${p.short}</p></a>`;
 document.getElementById('grid').innerHTML=P.map(card).join('');
-document.getElementById('more2').innerHTML=M.map(m=>`<a class="mc${m[5]?' wide':''}" href="${m[3]}" target="_blank" rel="noopener"><div class="mc-cov"><img src="${m[4]}" alt="${m[0]} cover" loading="lazy"><span class="arrow">↗</span></div><p class="mc-tag">${m[2]}</p><h3>${m[0]}</h3><p class="mc-line">${m[1]}</p></a>`).join('');
+
 const A=[["art1.jpg","Line drawing of a couple, You are my good days"],["art2.jpg","Line drawing of a hug on red paper, like the night hugs the moon"],["art3.jpg","Sketch titled POV he loves you in bindi"],["art4.jpg","Soft pastel sunset over a river"],["art5.jpg","Hand lettering, Life is art, live yours in color"],["art6.jpg","Sketch of a girl, talk a little nicer to yourself today"],["art7.jpg","Abstract face in bright markers"],["art8.jpg","Hand lettering, being creative isn't a hobby, it's a way of life"],["art9.jpg","Heart made of I love you in many languages"]];
 document.getElementById('art').innerHTML=A.map(a=>`<figure class="piece"><img src="${a[0]}" alt="${a[1]}" loading="lazy"></figure>`).join('');
 const bey=document.getElementById('beyond');
@@ -695,23 +684,157 @@ const life=document.getElementById('life'),abm=document.getElementById('aboutme'
 
 const home=document.getElementById('home'),cs=document.getElementById('case');
 const shot=(src,cap)=>`<figure class="shot"><div class="frame"><i></i><i></i><i></i></div><img src="${src}" alt="${cap}"><figcaption>${cap}</figcaption></figure>`;
-const caseHTML=(p,i)=>{const n=P[(i+1)%P.length],d=D[p.id];return `<div class="wrap">
-<a class="back" href="#work">← All work</a>
+const BP=[
+{id:"handoffnote",img:"work-b-handoff.webp",title:"HandoffNote",short:"Design hand-off, finally fixed.",tags:"Self-initiated · Zero to one",line:"A Figma plugin concept that keeps the why behind a design attached to the design, all the way to development.",link:"https://hjcasestudy.netlify.app/",lt:"hjcasestudy.netlify.app",lk:"Case study",role:"Designer: research, problem framing, brand and prototype",
+ stats:[["7","interviews with designers and developers"],["3","clear patterns found"],["5 of 7","lost the decision context at hand-off"]]},
+{id:"onboarding-motion",img:"work-b-motion.webp",title:"Onboarding motion",short:"Drop-offs down 25%, no tutorial needed.",tags:"Dancing Numbers · Motion and interaction",line:"Motion tokens built on the Dancing Numbers brand that made onboarding feel calm instead of like a tutorial.",link:"https://hjcasestudy.netlify.app/",lt:"hjcasestudy.netlify.app",lk:"Case study",role:"Product designer: interaction design and motion system",
+ stats:[["−25%","drop-off at the QuickBooks connect step"],["−68%","rage-clicks on the OAuth flow"],["+15%","daily active users in 90 days"]]},
+{id:"havyn",img:"work-b-havyn.webp",title:"Havyn",short:"Luxury PG living, booked with trust.",tags:"Concept · Website",line:"A managed-living website where professionals can find a premium PG or co-living space and trust what they see before they visit.",link:"https://www.figma.com/design/cIp2rzcnY2bZiUs9DNSY2n/Havyn-Demo",lt:"View in Figma",lk:"Figma file",role:"UI/UX designer: page design and design system"},
+{id:"cinevo",img:"work-b-cinveo.webp",title:"Cinevo",short:"Movie night in fewer taps.",tags:"Concept redesign · Mobile app",line:"A movie booking app where every step answers one clear question, from what to watch to where to sit.",link:"https://www.figma.com/design/HiuBxbfZC7bsymMJfC83Om/Cinveo",lt:"View in Figma",lk:"Figma file",role:"Lead product designer",
+ stats:[["5","parts of the journey designed"],["3","booking apps audited"],["8","steps in one connected flow"]]},
+{id:"apple-product-page",img:"work-b-apple.webp",title:"Apple product page",short:"Apple's launch feel, recreated in Figma.",tags:"Personal experiment · Web",line:"An experiment in designing a premium product page with Figma's AI tools, without letting AI do all the designing.",link:"https://www.figma.com/design/Q1bbcuNJvi0A2WYsHcyqxC/Apple-Redesign",lt:"View in Figma",lk:"Figma file",role:"Designed and built by me: UI, interaction and 3D",
+ stats:[["3","Figma AI tools in one workflow"],["4","details that make it feel premium"]]},
+{id:"quality-engineering",img:"work-b-qe.webp",title:"Quality Engineering CA",short:"Quality consulting that earns trust.",tags:"Client · Website",line:"A website for a Canadian quality consulting group that makes seven specialist services easy to scan and easy to trust.",link:"https://quality-engineering.ca/",lt:"quality-engineering.ca",lk:"Live site",role:"UI/UX designer: website design",
+ stats:[["7","consulting services on one grid"],["6","common questions answered up front"]]},
+{id:"gopt",img:"work-b-gopt.webp",title:"GOPT World",short:"Physio care that's always with you.",tags:"Healthcare · Accessibility audit",line:"A full WCAG 2.2 audit of a healthcare web app, because a product for people in pain must work for people in pain.",link:"https://gopt.d-crm.in/",lt:"gopt.d-crm.in",lk:"Live site",role:"Designer: accessibility audit and fixes",
+ stats:[["7","critical failures fixed"],["0","contrast failures left"],["100%","of controls keyboard-friendly"]]},
+{id:"a1-medicine",img:"work-b-a1.webp",title:"A1 Medicine",short:"Medicines ordered, wireframe to hi-fi.",tags:"Concept · Mobile app",line:"An online pharmacy app that makes ordering medicines simple, trustworthy and rewarding to share.",link:"https://www.behance.net/gallery/218903175/A1-Wireframe",lt:"View on Behance",lk:"Behance",role:"UI/UX designer",
+ stats:[["2","weeks to design"],["3","weeks to complete"]]},
+{id:"rajasthan-tourism",img:"work-b-rajasthan.webp",title:"Rajasthan Tourism",short:"Rajasthan, planned in a few taps.",tags:"Concept · Website",line:"A travel website that carries the colours of Rajasthan, from desert orange to Jaipur pink, into a simple way to plan a trip.",link:"https://www.behance.net/gallery/199678435/Rajasthan-Tourism-UIUX",lt:"View on Behance",lk:"Behance",role:"UI/UX designer"},
+{id:"wallet-z",img:"work-b-walletz.webp",title:"Wallet Z",short:"Money, transaction-first.",tags:"Concept · Mobile app",line:"A dark, modern banking app where sending money and seeing where it went both take a couple of taps.",link:"https://www.behance.net/gallery/202619141/Wallet-Z",lt:"View on Behance",lk:"Behance",role:"UI/UX designer"},
+{id:"pawly",img:"work-b-pawly.webp",title:"Pawly",short:"Find and adopt your new best friend.",tags:"Concept · Mobile app",line:"A pet adoption app that makes finding the right pet, and giving them a home, feel easy.",link:"https://www.behance.net/gallery/209771525/Pawly-Pet-App",lt:"View on Behance",lk:"Behance",role:"UI/UX designer"},
+{id:"dreamteam",img:"work-b-dreamteam.webp",title:"DreamTeam",short:"A real estate site you can browse with confidence.",tags:"Concept · Website",line:"A real estate website that puts the properties first and answers buyers' questions before they have to ask.",link:"https://www.behance.net/gallery/211644127/DreamTeam-Real-Estate-UI",lt:"View on Behance",lk:"Behance",role:"UI/UX designer"}
+];
+const BD={
+"handoffnote":{platform:"Figma plugin concept",audience:"Product designers and the developers who build from their files",
+overview:"HandoffNote is a self-initiated, zero-to-one concept for a Figma plugin. It lets designers note the reasoning behind a decision right on the frame, and shows that reasoning to developers in Dev Mode. I ran the research, framed the problem and created the full brand identity from scratch.",
+challenge:"Hand-off tools show developers what a design looks like, but not why it looks that way. When the reasoning gets lost, developers make their own calls and the product drifts away from the design. As one front-end developer put it: \"Dev Mode shows me the what. It never shows me the why.\"",
+roles:["7 interviews with designers and developers","Jobs-to-be-done and problem framing","Brand identity created from zero","Figma prototype and spec"],
+steps:[["Listen","Interviewed 7 designers and developers about how hand-off really works."],["Frame","Used jobs-to-be-done to turn what I heard into three clear patterns."],["Brand","Built a calm, precise identity that feels like a developer tool."],["Prototype","Designed the plugin flow and wrote the spec."]],
+decisions:[["A brand that feels like a developer tool","With no existing brand, I created one: an indigo and slate palette and Inter type, so the plugin feels precise, calm and focused, like the tools developers already trust.","shots/b-hn-1.webp","HandoffNote brand palette"],
+["Design for the real problem: missing context","5 of 7 people said the most frustrating thing was not knowing why a design choice was made. All 7 worked asynchronously, and Figma comments became cluttered within weeks. So the plugin attaches the reason to the frame itself, where it can't get lost.","shots/b-hn-2.webp","Research: 3 clear patterns"]],
+outcome:"A plugin concept, brand and prototype built on what designers and developers actually said, with the Figma prototype and interview notes available on request."},
+"onboarding-motion":{platform:"SaaS web app onboarding",audience:"New Dancing Numbers users connecting QuickBooks for the first time",
+overview:"Dancing Numbers helps 50,000+ accountants and businesses move data in and out of QuickBooks. New users had to sign up, connect QuickBooks and run their first export. I designed the motion layer for that journey, built on the brand's existing green, charcoal and Poppins tokens.",
+challenge:"The QuickBooks connect step used a pop-up with no feedback, so people didn't know if anything was happening. They clicked again and again, and many dropped off before ever seeing the product work.",
+roles:["Interaction design for sign-up, QuickBooks connect and first export","Motion tokens for duration and easing","Animations in Figma Smart Animate, Lottie and Principle"],
+steps:[["Find the friction","Focused on the three moments where new users got stuck or unsure."],["Build tokens","Added duration and easing tokens to the existing design system."],["Design the moments","Gave loading, success and celebration moments clear, calm feedback."]],
+decisions:[["Motion that belongs to the brand","Every animation uses the Dancing Numbers brand tokens. I added duration and easing tokens to the design system so motion stays consistent across the product.","shots/b-mo-1.webp","Brand and motion tokens"],
+["Plain words while you wait","Instead of a silent pop-up, the QuickBooks connection now shows animated progress in brand green with plain-language steps: connecting, verifying permissions, almost there.","shots/b-mo-2.webp","Onboarding type and status messages"],
+["Celebrate the user's win","A checkmark confirms field mapping, and the first export gets a short celebration with copy about the user: \"847 records exported to QuickBooks.\" Their win, not the product's output.","shots/b-mo-3.webp","Key interactions"],
+["Measured, not guessed","After launch, drop-off at the connect step fell by 25% and rage-clicks on the OAuth flow fell by 68%.","shots/b-mo-4.webp","What the data showed"]],
+outcome:"Drop-off at the QuickBooks connect step fell by 25%, rage-clicks on the OAuth flow fell by 68%, and daily active users grew 15% in 90 days. Four motion tokens are now part of the design system."},
+"havyn":{platform:"Responsive website",audience:"Working professionals looking for premium managed living and co-living",
+overview:"Havyn is a concept for a managed-living brand: furnished PG, co-living and short-stay homes for professionals, across cities like Pune, Bangalore, Visakhapatnam and Gurgaon. I designed the home page, a city listing page and a property page, backed by a design system.",
+challenge:"Renting a PG is a big decision made mostly online. People need to trust what they see: real photos, honest prices, what's included and where it is. A listing site also has to let them compare many places quickly.",
+roles:["Home, listing and property page design","Design system with colours, type and components","Search, filter and booking components"],
+steps:[["Set the tone","Gave the brand a warm, premium feel with soft plum and pink."],["Build the system","Created colours, type and reusable components first."],["Design the journey","Designed home, city listing and property pages as one path."]],
+decisions:[["Premium from the first screen","The home page leads with a calm hero, a clear \"Find my Havyn\" action and the cities Havyn serves, so people know straight away if it fits them.","shots/b-hv-1.webp","Home page"],
+["Listings built for comparing","Each property card shows a verified badge, size, what's included and the starting price per month, with filters for locality, price, property type and BHK.","shots/b-hv-2.webp","City listing page"],
+["Every answer on one page","The property page puts photos, key facts, price and a Book Now button at the top, then explains the space, amenities, layouts and location.","shots/b-hv-3.webp","Property page"]],
+outcome:"A complete concept for a managed-living website, from first impression to booking, built on a reusable design system."},
+"cinevo":{platform:"Mobile app (iOS)",audience:"Moviegoers who book tickets and snacks on their phones",
+overview:"Cinevo is a concept redesign of the movie booking journey, from discovering a movie to walking into the theatre. I designed movie discovery, showtime selection, seat and food selection, checkout and payment, and the digital ticket.",
+challenge:"Booking a movie is more than choosing a seat. People compare movies, showtimes, theatres and formats, pick seats, add food, check the total and find their ticket. Too many decisions and too much information make the journey feel heavy.",
+roles:["Secondary research and a competitive audit of BookMyShow, PVR and INOX","Journey mapping and information architecture","Wireframes, visual design and prototype"],
+steps:[["Research","Reviewed booking patterns and audited three leading apps."],["Structure","Mapped the journey and built a simple information architecture."],["Wireframe","Defined hierarchy and decision points in low fidelity."],["Design","Built the visual language and a connected prototype."]],
+decisions:[["One clear path","The app has four simple sections, and booking is one connected flow of eight steps, from discover to access, each answering one question.","shots/b-cv-1.webp","Information architecture and booking flow"],
+["Structure before pixels","Low-fidelity wireframes set the content hierarchy, decision points, a persistent booking summary and a clear checkout before any visual design.","shots/b-cv-2.webp","Wireframes"],
+["Showtimes that are easy to scan","Dates, theatres, formats and times sit on one screen, with theatres sorted by distance and quick toggles for 2D, 3D and IMAX.","shots/b-cv-4.webp","Showtime selection"],
+["Seats as a visual decision","A seat map with a clear legend gives instant feedback, while the selected seats and total price stay visible.","shots/b-cv-5.webp","Seat selection"]],
+outcome:"A complete booking journey in one connected prototype, designed so that every step answers one clear question."},
+"apple-product-page":{platform:"Web, built in Figma Make",audience:"A personal design experiment",
+overview:"I wanted to see how close I could get to the feeling of a premium Apple product launch page, with dramatic product visuals, big typography, storytelling and smooth interactions, while creating my own version rather than copying the original.",
+challenge:"The big question was whether I could build the whole experience using Figma's AI tools, and still make the important design decisions myself.",
+roles:["Page structure and UI direction","Motion and 3D product scenes","Interactive build in Figma Make"],
+steps:[["Structure","Used Figma Agent for the layout, sections, type and UI direction."],["Movement","Used Figma Motion to explore depth, parallax, scale and cinematic transitions."],["Interactive","Used Figma Make to turn the design into a working web experience."]],
+decisions:[["Product, storytelling, motion","The page treats the phone like a film: big product visuals, a story told section by section, and motion that connects them.","shots/b-ap-1.webp","What I set out to do"],
+["Three tools, one workflow","Each AI tool had one job: structure, then movement, then a working site. I kept refining the output and made the design calls myself.","shots/b-ap-2.webp","My process"],
+["Details that feel premium","Big typography, cinematic lighting, depth and smooth transitions make the product feel like a physical object, not a flat image.","shots/b-ap-3.webp","The premium details"]],
+outcome:"A working, interactive product page. The lessons: AI is fast, but direction still matters, and good motion is about making an interface feel connected and intentional, not about adding more animation."},
+"quality-engineering":{platform:"Marketing website",audience:"Manufacturing companies in Canada that need quality consulting support",
+overview:"Quality Engineering is a Canadian quality consulting group and a division of ISO Certification Consultants Inc. It supports manufacturers with PPAP, APQP, Lean Six Sigma, IATF 16949, ISO 9001 and more. I designed the website.",
+challenge:"Quality consulting is technical and full of acronyms. Visitors need to see quickly whether the team covers what they need, and trust a contractor they may never meet in person.",
+roles:["Website design","Services and FAQ structure","Calls to action"],
+steps:[["Lead with a call","Put a clear discovery call offer in the first screen."],["Group the services","Laid out seven services as a scannable grid."],["Answer doubts","Answered cost, credentials and contract questions in an FAQ."]],
+decisions:[["Seven services at a glance","Each service gets a numbered card in one grid, so a quality manager can spot PPAP, 8D or IATF 16949 support in seconds.","shots/b-qe-1.webp","Consulting services"],
+["Answers before the call","An FAQ covers what people ask before hiring: why a contractor, what it costs, minimum duration, credentials and clients.","shots/b-qe-2.webp","Frequently asked questions"]],
+outcome:"A live website that explains a technical service simply and makes the next step, a 15-minute discovery call, easy to take."},
+"gopt":{platform:"Healthcare web app",audience:"People in pain reporting their symptoms to doctors",
+overview:"GOPT is a healthcare web app where people map their pain on an anatomy model, rate how bad it is and send it to a doctor. I ran a full WCAG 2.2 AA audit of its interface and fixed every critical failure.",
+challenge:"The brand's teal palette and light grey text failed contrast checks, so the app was hard to use for the very people it was built to serve. Some controls relied on colour alone, and keyboard users couldn't reach key parts of the app.",
+roles:["WCAG 2.2 AA audit","Contrast fixes to the colour palette","Keyboard, screen reader and touch target fixes"],
+steps:[["Audit","Checked every screen against WCAG 2.2 AA using Colour Contrast Analyser and Axe."],["Prioritise","Found 7 critical failures and 11 contrast issues."],["Fix","Fixed each one while keeping the brand's look."]],
+decisions:[["Keep the brand, fix the contrast","I darkened the teal and replaced the failing grey text, so the palette keeps its character but every text colour passes 4.5:1, and most pass 7:1.","shots/b-gp-1.webp","Palette before and after"],
+["Check every pairing","Original teal text scored 1.8:1 and grey text 2.8:1. The fixed colours score 5.2:1 and 7.0:1.","shots/b-gp-2.webp","Contrast ratios"],
+["Seven failures, seven fixes","The pain slider now shows a number and a label, not just colour, the anatomy model works with the keyboard, errors are announced to screen readers, and every touch target is at least 48 by 48 px.","shots/b-gp-3.webp","Failures and fixes"]],
+outcome:"Zero contrast failures left, 100% of interactive elements usable by keyboard, all 7 critical failures fixed, and WCAG 2.2 AA conformance achieved."},
+"a1-medicine":{platform:"Mobile app",audience:"Elderly people, busy professionals and people with chronic conditions who buy medicines regularly",
+overview:"A1 is a concept for an online pharmacy app that delivers prescription and over-the-counter medicines to people's homes. It covers search, categories, an easy checkout and a referral programme that rewards users for every successful referral.",
+challenge:"Buying medicines can be inconvenient, especially for elderly, busy and chronically ill people. Online pharmacies often have poor navigation, weak trust in how prescriptions are handled and nothing to bring people back.",
+roles:["User needs and success measures","Wireframes to high-fidelity screens","Checkout and referral flows"],
+steps:[["Define needs","Easy search, trust in prescriptions, smooth checkout and a rewarding referral system."],["Set goals","Defined success as conversion, referrals, retention and lower drop-off."],["Design","Designed the app from wireframes to high fidelity in two weeks."]],
+decisions:[["Find it fast","The home screen leads with search, clear categories, offers and best deals, so people can reach the medicine they need in a few taps.","shots/b-a1-2.webp","Home and categories"],
+["A smooth path to checkout","Sign-up, login and a cart with clear order details and coupons keep checkout quick. When testing showed drop-offs from too many form fields, the checkout was simplified with guest checkout and saved payments.","shots/b-a1-1.webp","Sign-up, login and cart"],
+["Referrals that can't be gamed","When some users made fake accounts to earn referral rewards, OTP checks and fraud detection were added, while keeping referrals simple for everyone else.","shots/b-a1-3.webp","Onboarding"]],
+outcome:"A complete medicine delivery app with an intuitive flow, secure prescription checks and a referral system, designed in two weeks."},
+"rajasthan-tourism":{platform:"Website",audience:"Travellers planning a trip to Rajasthan",
+overview:"A concept website for Rajasthan Tourism. I designed the home, about, tour and gallery pages, inspired by the colours, landscapes and heritage of the state.",
+challenge:"A tourism site has to make people want to go, and then make it easy to plan. Beautiful photos are not enough if finding where, when and what to do takes too long.",
+roles:["Visual language: grid, type and colour","Wireframes","Home, about, tour and gallery pages"],
+steps:[["Set the system","A 12-column desktop grid, Kepler and Poppins type and a desert palette."],["Wireframe","Planned the structure of each page in low fidelity."],["Design","Brought the pages to life with real photography of Rajasthan."]],
+decisions:[["Colours taken from the desert","Burnt orange, deep browns and a lake blue come straight from Rajasthan's sand, forts and lakes, set on a clean 12-column grid.","shots/b-rj-1.webp","Grid, type and colour"],
+["Start planning from the first screen","The home page pairs a sunset camel safari with a simple Where and Date search, so planning starts right away.","shots/b-rj-3.webp","Home page"],
+["Show the whole state on one map","The about page uses an illustrated map that marks what to see in Jaipur, Jaisalmer, Jodhpur, Udaipur and more, with icons for sightseeing, food and shopping.","shots/b-rj-4.webp","Illustrated map"],
+["A gallery you can sort","Photos sit in a clean grid with filters for year, month and day.","shots/b-rj-2.webp","Gallery"]],
+outcome:"A complete tourism website concept that feels like Rajasthan and makes planning a trip simple."},
+"wallet-z":{platform:"Mobile app",audience:"People who want a simple, modern way to send money and track spending",
+overview:"Wallet Z is my vision for a modern banking app where clean style matters. I designed the welcome and home screens, transfer services and spending analytics.",
+challenge:"Banking apps often hide everyday actions, like paying someone or checking what you spent, behind cluttered menus.",
+roles:["Welcome and home screens","Transfer and payment flows","Analytics and statistics screens"],
+steps:[["Home","Put the balance and key actions on the first screen."],["Transfers","Designed QR, contact and card payments in a few steps."],["Insights","Made spending easy to understand at a glance."]],
+decisions:[["Everything important on the home screen","Total balance, send, get, swap and add coin sit at the top, with cards and recent history below.","shots/b-wz-1.webp","Welcome and home"],
+["Transfers in a few taps","Pay by QR code, pick a recent contact or a saved card, enter the amount and get instant confirmation.","shots/b-wz-2.webp","Transfer services"],
+["Spending in one chart","A pie chart shows where the money went by category, and a weekly, monthly or yearly view tracks income and spending.","shots/b-wz-3.webp","Analytics and statistics"]],
+outcome:"A dark, clean banking app where the everyday actions are the easiest ones to reach."},
+"pawly":{platform:"Mobile app",audience:"People looking to adopt a pet",
+overview:"Pawly helps people find their perfect pet match and adopt with ease. The aim is to centralise the adoption process, so finding and adopting a new pet friend is simpler, and more animals find homes.",
+challenge:"Adoption information is often scattered, which makes it hard to compare pets and know how to take the next step.",
+roles:["Goals and layout grid","Typography and colour","Wireframes and high-fidelity screens"],
+steps:[["Define","Set the main goal: help people find and adopt their perfect pet."],["Structure","A 12-column grid with 32px margins and 20px gutters."],["Design","Wireframed the screens, then designed them in a soft purple palette."]],
+decisions:[["One clear goal","Every screen supports one goal: find your perfect pet match and adopt with ease.","shots/b-pw-1.webp","Main goal"],
+["Browse by type of pet","A simple filter for all, dogs, cats and birds, with large photos and a heart to save favourites.","shots/b-pw-2.webp","Find a friend"],
+["Everything you need to decide","Each pet's page shows age, sex and weight, a short story and one Adopt Me button. Sign-in is a single phone number.","shots/b-pw-3.webp","Pet details and sign-in"]],
+outcome:"A warm, simple adoption app that takes people from browsing to adopting in a few steps."},
+"dreamteam":{platform:"Website",audience:"Home buyers, sellers and property investors",
+overview:"DreamTeam is a concept real estate website. I designed the landing page, from the hero and featured properties to client stories, FAQs and a final call to action.",
+challenge:"Buying property is a big decision. People want to see real listings quickly, compare the essentials and feel they can trust the agency.",
+roles:["Landing page design","Property card design","Trust sections: stats, testimonials and FAQs"],
+steps:[["Hero","Lead with a clear promise and two simple actions."],["Listings","Show featured properties with the essentials on each card."],["Trust","Add client stories, FAQs and a clear final call to action."]],
+decisions:[["A clear promise up front","The hero offers Learn More and Browse Properties, backed by proof: 200+ happy customers, 10k+ properties and 16+ years of experience.","shots/b-dt-1.webp","Hero"],
+["Cards that compare at a glance","Each property card shows bedrooms, bathrooms, type and price, with one clear View Property Details button.","shots/b-dt-2.webp","Featured properties"],
+["Answer questions before they're asked","FAQs cover searching, selling and contacting an agent, followed by a clear invitation to start.","shots/b-dt-3.webp","FAQs and call to action"]],
+outcome:"A clean real estate landing page that puts properties first and builds trust as you scroll."}
+};
+document.getElementById('more2').innerHTML=BP.map(card).join('');
+const caseHTML=(p,i,L=P)=>{const n=L[(i+1)%L.length],d=BD[p.id]||D[p.id],bk=L===BP?'<a class="back" href="#beyond">← Beyond product design</a>':'<a class="back" href="#work">← All work</a>';return `<div class="wrap">
+${bk}
 <p class="kick">${p.tags}</p><h1>${p.title}<span class="red">.</span></h1><p class="intro mute">${p.line}</p>
-<dl class="meta"><div><dt>Role</dt><dd>${p.role.replace(/\.$/,'')}</dd></div><div><dt>Platform</dt><dd>${d.platform}</dd></div><div><dt>Audience</dt><dd>${d.audience}</dd></div><div><dt>Live site</dt><dd><a class="ul" href="${p.link}">${p.link.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'')} ↗</a></dd></div></dl>
+<dl class="meta"><div><dt>Role</dt><dd>${p.role.replace(/\.$/,'')}</dd></div><div><dt>Platform</dt><dd>${d.platform}</dd></div><div><dt>Audience</dt><dd>${d.audience}</dd></div><div><dt>${p.lk||'Live site'}</dt><dd><a class="ul" href="${p.link}" target="_blank" rel="noopener">${p.lt||p.link.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'')} ↗</a></dd></div></dl>
 <div class="hero-img">${art(p)}</div>
-<div class="cstats">${p.stats.map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
+${p.stats?`<div class="cstats">${p.stats.map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>`:''}
 <section class="cs"><h2>Overview</h2><div><p>${d.overview}</p></div></section>
 <section class="cs"><h2>The challenge</h2><div><p>${d.challenge}</p></div></section>
 <section class="cs"><h2>My role</h2><div><ul class="ticks">${d.roles.map(r=>`<li>${r}</li>`).join('')}</ul></div></section>
 <section class="cs"><h2>How I approached it</h2><div><ol class="steps" style="--n:${d.steps.length===4?2:d.steps.length}">${d.steps.map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ol></div></section>
 <section class="decs"><h2>Key design decisions</h2>${d.decisions.map((x,k)=>`<article class="dec${k%2?' flip':''}">${shot(x[2],x[3])}<div><h3>${x[0]}</h3><p>${x[1]}</p></div></article>`).join('')}</section>
-<section class="cs out"><h2>The outcome</h2><div><p>${d.outcome}</p><a class="btn" href="${p.link}">See it live ↗</a></div></section>
-<div class="next"><a class="back" href="#work">← All work</a><a class="btn" href="#${n.id}">Next: ${n.title} →</a></div></div>`};
+<section class="cs out"><h2>The outcome</h2><div><p>${d.outcome}</p><a class="btn" href="${p.link}" target="_blank" rel="noopener">${!p.lk||p.lk==='Live site'?'See it live':p.lk==='Case study'?'Read the full study':p.lt} ↗</a></div></section>
+<div class="next">${bk}<a class="btn" href="#${n.id}">Next: ${n.title} →</a></div></div>`};
 const links=[...document.querySelectorAll('.links a')];
-const show=()=>{const id=location.hash.slice(1);if(id==='contact'||id==='top'){const el=document.getElementById(id);if(id==='top'&&!home.hidden){el.scrollIntoView()}else if(id==='contact'){el.scrollIntoView()}else{window.scrollTo(0,0)}return}const i=P.findIndex(x=>x.id===id);
+const show=()=>{const id=location.hash.slice(1);if(id==='contact'||id==='top'){const el=document.getElementById(id);if(id==='top'&&!home.hidden){el.scrollIntoView()}else if(id==='contact'){el.scrollIntoView()}else{window.scrollTo(0,0)}return}const i=P.findIndex(x=>x.id===id),bi=BP.findIndex(x=>x.id===id);
   if(id==='beyond'||id==='life'||id==='about-me'){home.hidden=true;cs.hidden=true;bey.hidden=id!=='beyond';life.hidden=id!=='life';abm.hidden=id!=='about-me';window.scrollTo(0,0);requestAnimationFrame(()=>window.__rvLay&&window.__rvLay());links.forEach(a=>a.classList.toggle('on',a.hash==='#'+id));return}
   bey.hidden=true;life.hidden=true;abm.hidden=true;
+  if(bi>-1){cs.innerHTML=caseHTML(BP[bi],bi,BP);home.hidden=true;cs.hidden=false;window.scrollTo(0,0);links.forEach(a=>a.classList.toggle('on',a.hash==='#beyond'));return}
   if(i>-1){cs.innerHTML=caseHTML(P[i],i);home.hidden=true;cs.hidden=false;window.scrollTo(0,0);links.forEach(a=>a.classList.toggle('on',a.hash==='#work'));}
   else{const was=home.hidden;home.hidden=false;cs.hidden=true;links.forEach((a,k)=>a.classList.toggle('on',id?a.hash==='#'+id&&k===links.findIndex(l=>l.hash==='#'+id):k===0));
     if(was){requestAnimationFrame(()=>{const el=id&&document.getElementById(id);el?el.scrollIntoView():window.scrollTo(0,0)})}}};
