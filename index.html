@@ -105,6 +105,57 @@ nav .talk{min-height:52px;padding:0 24px 0 26px;font-size:17px;gap:22px;box-shad
 .inp{border:1px solid var(--line);border-radius:8px;padding:4px 10px;color:var(--mute);flex:1}
 /* project cards */
 section{padding:clamp(48px,6vw,88px) 0}
+#kind h2{font-size:clamp(34px,4.4vw,56px);letter-spacing:-.045em}
+.kw-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.kw-lead{color:var(--mute);font-size:17px;margin:10px 0 0}
+.kw-open{display:inline-flex;gap:10px;align-items:center;min-height:52px;padding:0 24px;border:2px solid #0f1a38;border-radius:999px;background:#ffcc33;color:#0f1a38;font:600 16px Inter,sans-serif;cursor:pointer;box-shadow:4px 4px 0 #0f1a38;transition:transform .15s,box-shadow .15s}
+.kw-open:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #0f1a38}
+.kw-list{display:flex;gap:20px;margin-top:clamp(28px,4vw,44px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 8px 18px 2px;scrollbar-width:thin;scrollbar-color:#0f1a38 transparent;-webkit-overflow-scrolling:touch}
+.kw-list::-webkit-scrollbar{height:6px}.kw-list::-webkit-scrollbar-thumb{background:#0f1a38;border-radius:9px}
+.kw-list .kw-card{flex:0 0 clamp(260px,31%,360px);scroll-snap-align:start}
+.kw-ctl{display:flex;gap:10px;align-items:center}
+.kw-arr{width:52px;height:52px;border-radius:50%;border:2px solid #0f1a38;background:#fff;color:#0f1a38;font:600 20px/1 Inter,sans-serif;cursor:pointer;display:grid;place-items:center;transition:background .15s,opacity .15s}
+@media (hover:hover){.kw-arr:hover{background:#b0e0e6}}.kw-arr:active{background:#b0e0e6}.kw-arr{-webkit-tap-highlight-color:transparent}.kw-nav{display:flex;justify-content:center;gap:14px;margin-top:22px}
+.kw-card{position:relative;margin:0;background:#fff;border:2px solid #0f1a38;border-radius:22px;padding:24px;box-shadow:5px 5px 0 #0f1a38;display:flex;flex-direction:column;gap:12px}
+.kw-card:nth-child(4n+2){background:#fff4cf}.kw-card:nth-child(4n+3){background:#fde4ee}.kw-card:nth-child(4n+4){background:#dff3f5}
+.kw-card .qm{font:700 56px/0.6 Sora,sans-serif;color:#8a0f0f;height:22px}
+.kw-card blockquote{margin:0;font-size:16px;line-height:1.65;color:#0f1a38}
+.kw-who{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:6px}
+.kw-av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:700 15px Sora,sans-serif;color:#0f1a38;background:#b0e0e6;border:2px solid #0f1a38;flex:0 0 auto}
+.kw-card:nth-child(4n+2) .kw-av{background:#ffcc33}.kw-card:nth-child(4n+3) .kw-av{background:#f6a8c9}.kw-card:nth-child(4n+4) .kw-av{background:#fff}
+.kw-who b{display:block;font:700 15px/1.2 Sora,sans-serif;color:#0f1a38}.kw-who small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.kw-st{color:#f5a623;letter-spacing:2px;font-size:16px}
+.kw-badge{position:absolute;top:16px;right:16px;font:600 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:rgba(15,26,56,.08);color:#5b6276}
+.kw-badge.new{background:#8a0f0f;color:#fff}
+.kw-del{position:absolute;top:14px;right:14px;font:600 12px Inter,sans-serif;padding:5px 10px;border-radius:999px;border:1.5px solid #8a0f0f;background:#fff;color:#8a0f0f;cursor:pointer}
+.kw-ov{position:fixed;inset:0;z-index:200;background:rgba(15,26,56,.55);display:grid;place-items:center;padding:16px;overflow-y:auto}
+.kw-ov[hidden]{display:none}
+.kw-modal{position:relative;width:min(520px,100%);max-height:calc(100vh - 32px);overflow-y:auto;background:#fcf8f3;border:2px solid #0f1a38;border-radius:24px;padding:clamp(22px,4vw,32px);box-shadow:8px 8px 0 #0f1a38;animation:kwIn .25s ease}
+@keyframes kwIn{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.kw-x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:2px solid #0f1a38;background:#fff;font:400 24px/1 Inter,sans-serif;color:#0f1a38;cursor:pointer}
+.kw-modal form,.kw-done{display:flex;flex-direction:column;gap:14px}
+.kw-tag{margin:0;font:600 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8a0f0f}
+.kw-modal h3{margin:0 44px 4px 0;font:700 22px/1.25 Sora,sans-serif;letter-spacing:-.02em;color:#0f1a38}
+.kw-modal label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#0f1a38}
+.kw-modal input,.kw-modal select,.kw-modal textarea{font:400 15px/1.5 Inter,sans-serif;color:#0f1a38;background:#fff;border:1.5px solid rgba(15,26,56,.25);border-radius:12px;padding:11px 13px;width:100%;box-sizing:border-box;resize:vertical}
+.kw-modal input:focus,.kw-modal select:focus,.kw-modal textarea:focus{outline:2px solid #0f1a38;outline-offset:1px;border-color:#0f1a38}
+.kw-stars{border:0;margin:0;padding:0}.kw-stars legend{font-size:14px;font-weight:600;color:#0f1a38;padding:0;margin-bottom:4px}
+.kw-stars button{background:none;border:0;padding:2px 3px;font-size:30px;line-height:1;cursor:pointer;color:#d8d2c6}
+.kw-stars button.on{color:#f5a623}.kw-stars button:focus-visible{outline:2px solid #0f1a38;border-radius:6px}
+.lt-chips{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.lt-chips legend{font-size:14px;font-weight:600;color:#0f1a38;padding:0;margin-bottom:8px;width:100%}
+.lt-chips label{display:block;cursor:pointer}.lt-chips input{position:absolute;opacity:0;width:1px;height:1px}
+.lt-chips span{display:inline-block;padding:9px 15px;border:1.5px solid rgba(15,26,56,.3);border-radius:999px;background:#fff;font:500 14px Inter,sans-serif;color:#0f1a38;transition:background .15s,border-color .15s}
+.lt-chips input:checked+span{background:#b0e0e6;border-color:#0f1a38;font-weight:600}
+.lt-chips input:focus-visible+span{outline:2px solid #0f1a38;outline-offset:2px}
+.lt-opt{font-weight:400;color:var(--mute);font-size:13px}
+.send-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.wa-send{display:inline-flex;gap:8px;align-items:center;min-height:50px;padding:0 20px;border:0;border-radius:999px;background:#25d366;color:#0b3d22;font:600 16px Inter,sans-serif;cursor:pointer;box-shadow:0 10px 22px -12px rgba(15,26,56,.5)}@media (hover:hover){.wa-send:hover{background:#1fbe5a}}@media (max-width:600px){.send-row{flex-wrap:nowrap}.send-row button{flex:1;justify-content:center;padding:0 12px;font-size:15px}}
+.kw-send{align-self:flex-start;display:inline-flex;gap:10px;align-items:center;min-height:50px;padding:0 24px;border:0;border-radius:999px;background:#b0e0e6;color:#0f1a38;font:600 16px Inter,sans-serif;cursor:pointer;box-shadow:0 10px 22px -12px rgba(15,26,56,.5)}
+.kw-send:hover{background:#9dd6dd}
+.kw-note{margin:0;font-size:13px;color:var(--mute);line-height:1.5}
+.kw-err{margin:0;color:#8a0f0f;font-size:14px;font-weight:600}
+.kw-done p{margin:0;color:var(--mute);line-height:1.6}
+@media (max-width:760px){.kw-list .kw-card{flex-basis:82%}.kw-open{width:100%;justify-content:center}}
+
 .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
 .head p{max-width:46ch}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,28px)}
@@ -357,6 +408,12 @@ figure{margin:0}
 @media (max-width:600px){.wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px;padding:0}}
 /* about page */
 .abt{padding:clamp(36px,5vw,64px) 0 clamp(56px,7vw,96px)}
+.abt .stack{list-style:none;padding:0;margin:22px 0 10px;display:flex;flex-wrap:wrap;gap:14px}
+.abt .stack li{margin:0;padding:0;width:58px;height:58px;border-radius:15px;box-shadow:0 10px 22px -12px rgba(15,26,56,.55),0 0 0 1px rgba(15,26,56,.08);transition:transform .2s;cursor:default}
+.abt .stack li:hover{transform:translateY(-4px) rotate(-4deg)}
+.abt .stack svg{display:block;width:100%;height:100%}.abt .stack li{overflow:hidden}
+@media (max-width:600px){.abt .stack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:320px}.abt .stack li{width:auto;height:auto;aspect-ratio:1}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .abt .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:start}
 .photo{position:sticky;top:110px}
 .photo img{display:block;width:min(100%,520px);height:auto;margin:0 auto}
@@ -388,7 +445,7 @@ figure{margin:0}
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Himanshi, home"><img src="avatar128.png" alt="Himanshi"></a>
     <div class="links">
-      <a href="#work" class="on">Work</a><a href="#beyond" aria-label="Beyond product design"><span class="full">Beyond product design</span><span class="short" aria-hidden="true">BOD</span></a><a href="#life" aria-label="Life and all"><span class="full">Life and all</span><span class="short" aria-hidden="true">L&amp;A</span></a><a href="#about-me">About</a>
+      <a href="#work" class="on">Work</a><a href="#beyond" aria-label="Side Projects"><span class="full">Side Projects</span><span class="short" aria-hidden="true">Projects</span></a><a href="#life" aria-label="My Journey"><span class="full">My Journey</span><span class="short" aria-hidden="true">Journey</span></a><a href="#about-me">About</a>
     </div>
     <a class="btn talk" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
   </div>
@@ -455,6 +512,34 @@ figure{margin:0}
       </div>
     </div>
   </section>
+
+  <section id="kind">
+    <div class="wrap">
+      <div class="kw-head">
+        <div><h2>Kind words<span class="red">.</span></h2><p class="kw-lead">From the people I've designed, built and shipped with.</p></div>
+        <button class="kw-open" type="button" id="kwOpen">Write a review <span aria-hidden="true">✍</span></button>
+      </div>
+      <div class="kw-list" id="kwList"></div>
+      <div class="kw-nav"><button class="kw-arr" type="button" id="kwPrev" aria-label="Previous reviews"><span style="display:grid;transform:scaleX(-1)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><button class="kw-arr" type="button" id="kwNext" aria-label="Next reviews"><span style="display:grid"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div>
+    </div>
+    <div class="kw-ov" id="kwOv" hidden>
+      <div class="kw-modal" role="dialog" aria-modal="true" aria-labelledby="kwTitle">
+        <button class="kw-x" type="button" id="kwClose" aria-label="Close">×</button>
+        <form id="kwForm" novalidate>
+          <p class="kw-tag">Leave a review</p>
+          <h3 id="kwTitle">Worked with me? Tell me how it went.</h3>
+          <label>Your name<input name="n" required autocomplete="name" placeholder="Your full name"></label>
+          <label>Role and company<input name="r" autocomplete="organization-title" placeholder="e.g. Product Manager, Acme"></label>
+          <label>How we worked together<select name="w"><option>Teammate</option><option>Manager</option><option>Developer</option><option>Client</option><option>Other</option></select></label>
+          <fieldset class="kw-stars"><legend>Rating</legend><span role="radiogroup" aria-label="Rating out of 5"></span></fieldset>
+          <label>Your review<textarea name="q" rows="4" required placeholder="What was it like working with Himanshi?"></textarea></label>
+          <p class="kw-err" id="kwErr" hidden>Please add your name and a few words.</p>
+          <button class="kw-send" type="submit">Submit review <span aria-hidden="true">↗</span></button>
+          <p class="kw-note">Thanks for taking the time. Reviews appear in Kind words once they're posted.</p>
+        </form>
+      </div>
+    </div>
+  </section>
 </main>
 
 <main id="beyond" class="bey dots" hidden>
@@ -472,7 +557,7 @@ figure{margin:0}
 <main id="life" class="life dots" hidden>
   <div class="wrap">
     <h1>From code to calm,<br>one stop at a time<span class="red">.</span></h1>
-    <p class="lead" style="font-size:17px;color:var(--mute);margin:18px 0 0;max-width:48ch">Eight stops on one track: the school, classrooms and desks that turned a curious coder into a UX designer. Scroll, and the train will take you along.</p>
+    <p class="lead" style="font-size:17px;color:var(--mute);margin:18px 0 0;max-width:48ch">Nine stops on one track: the school, classrooms and desks that turned a curious coder into a UX designer. Scroll, and the train will take you along.</p>
   </div>
   <section class="railv" id="railv" aria-label="My journey as a train ride, eight stops">
     <div class="wrap rv-wrap">
@@ -484,43 +569,47 @@ figure{margin:0}
           <path id="rvRail" fill="none" stroke="#545966" stroke-width="24" mask="url(#rvMask)"/>
         </svg>
         <ol class="rv-stations" id="rvSt">
+      <li class="vs" style="--c:#ffd46b" data-n="KV Sawai Madhopur">
+        <div class="vboard" aria-hidden="true"><b>SAWAI MADHOPUR</b><span>KV</span></div>
+        <article class="vcard"><span class="chip">Stop 1 · Class 1 to 7</span><h3>Where it all began</h3><p>My school story started at Kendriya Vidyalaya, Sawai Madhopur. Seven years of first friends, first report cards and recess that always felt too short.</p></article>
+      </li>
       <li class="vs" style="--c:#b0e0e6" data-n="KV2 Jaipur">
         <div class="vboard" aria-hidden="true"><b>KV2 JAIPUR</b><span>Jaipur</span></div>
-        <article class="vcard"><span class="chip">Stop 1 · Till 2019</span><h3>Twelve years, one school</h3><p>Class 1 to 12 at Kendriya Vidyalaya No. 2, Jaipur, with Commerce in Classes 11 and 12. Twelve happy years I still smile about.</p></article>
+        <article class="vcard"><span class="chip">Stop 2 · Class 8 to 12</span><h3>New city, same KV spirit</h3><p>When my father was transferred to Jaipur, I moved to Kendriya Vidyalaya No. 2. I was a Scout and Guide till Class 8, chose Commerce in Classes 11 and 12, and made memories I still smile about.</p></article>
       </li>
       <li class="vs" style="--c:#ffd46b" data-n="Subodh College">
         <div class="vboard" aria-hidden="true"><b>SUBODH COLLEGE</b><span>Jaipur</span></div>
-        <article class="vcard"><span class="chip">Stop 2 · 2019 – 2022</span><h3>Hello, world</h3><p>A BCA at SS Jain Subodh PG College, Jaipur, where I wrote my first lines of code and graduated with a CGPA of 8.6.</p></article>
+        <article class="vcard"><span class="chip">Stop 3 · 2019 – 2022</span><h3>Hello, world</h3><p>A BCA at SS Jain Subodh PG College, Jaipur, where I wrote my first lines of code and graduated with a CGPA of 8.6.</p></article>
       </li>
       <li class="vs" style="--c:#f6b3cf" data-n="iRasus Tech">
         <div class="vboard" aria-hidden="true"><b>IRASUS TECH</b><span>First job</span></div>
-        <article class="vcard"><span class="chip">Stop 3 · Sep 2022</span><h3>Learning how products really work</h3><p>My first job: five months of backend development and API integration. I kept asking a question the code couldn't answer: is this easy for the person using it?</p></article>
+        <article class="vcard"><span class="chip">Stop 4 · Sep 2022</span><h3>Learning how products really work</h3><p>My first job: five months of backend development and API integration. I kept asking a question the code couldn't answer: is this easy for the person using it?</p></article>
       </li>
       <li class="vs" style="--c:#bfe6cf" data-n="UI/UX Junction">
         <div class="vboard" aria-hidden="true"><b>UI/UX JN.</b><span>Change of line</span></div>
-        <article class="vcard"><span class="chip">Stop 4 · 2023</span><h3>Switched tracks to design</h3><p>So I changed lines. I designed 10+ B2B and B2C products, from EV fleet dashboards to mobile apps, and one dashboard redesign lifted daily active users by 15%.</p></article>
+        <article class="vcard"><span class="chip">Stop 5 · 2023</span><h3>Switched tracks to design</h3><p>So I changed lines. I designed 10+ B2B and B2C products, from EV fleet dashboards to mobile apps, and one dashboard redesign lifted daily active users by 15%.</p></article>
       </li>
       <li class="vs" style="--c:#b0e0e6" data-n="MCA Halt">
         <div class="vboard" aria-hidden="true"><b>MCA HALT</b><span>Jaipur</span></div>
-        <article class="vcard"><span class="chip">Stop 5 · 2022 – 2024</span><h3>Back to class, on purpose</h3><p>An MCA alongside work, specialising in design and HCI, with a capstone on data-dense dashboard patterns. Finished with a CGPA of 9.4.</p></article>
+        <article class="vcard"><span class="chip">Stop 6 · 2022 – 2024</span><h3>Back to class, on purpose</h3><p>An MCA alongside work, specialising in design and HCI, with a capstone on data-dense dashboard patterns. Finished with a CGPA of 9.4.</p></article>
       </li>
       <li class="vs" style="--c:#ffd46b" data-n="Dancing Numbers">
         <div class="vboard" aria-hidden="true"><b>DANCING NUMBERS</b><span>Gurugram</span></div>
-        <article class="vcard"><span class="chip">Stop 6 · Mar 2024</span><h3>Primary designer at Dancing Numbers</h3><p>I own design for a QuickBooks automation platform used by 50,000+ people, from research and flows to high-fidelity screens and QA.</p></article>
+        <article class="vcard"><span class="chip">Stop 7 · Mar 2024</span><h3>Primary designer at Dancing Numbers</h3><p>I own design for a QuickBooks automation platform used by 50,000+ people, from research and flows to high-fidelity screens and QA.</p></article>
       </li>
       <li class="vs" style="--c:#f6b3cf" data-n="Google UX">
         <div class="vboard" aria-hidden="true"><b>GOOGLE UX</b><span>Certified</span></div>
-        <article class="vcard"><span class="chip">Stop 7 · Dec 2024</span><h3>Making it official</h3><p>Earned the Google UX Design Certificate, putting structure around what I was already doing on the job: research, prototyping and usability testing.</p></article>
+        <article class="vcard"><span class="chip">Stop 8 · Dec 2024</span><h3>Making it official</h3><p>Earned the Google UX Design Certificate, putting structure around what I was already doing on the job: research, prototyping and usability testing.</p></article>
       </li>
       <li class="vs last" style="--c:#8a0f0f" data-n="Next stop?">
         <div class="vboard" aria-hidden="true"><b>NEXT STOP?</b><span>Now</span></div>
-        <article class="vcard"><span class="chip">Stop 8 · 4+ years in</span><h3>Still curious, still moving</h3><p>4+ years in: onboarding drop-offs down 25%, hand-off 20% faster, and sites shipped for Sleepsia, Homies, Agile Ventures and more. The next station is yours to name.</p><a class="btn" href="#contact">Let&#39;s talk ↗</a></article>
+        <article class="vcard"><span class="chip">Stop 9 · 4+ years in</span><h3>Still curious, still moving</h3><p>4+ years in: onboarding drop-offs down 25%, hand-off 20% faster, and sites shipped for Sleepsia, Homies, Agile Ventures and more. The next station is yours to name.</p><a class="btn" href="#contact">Let&#39;s talk ↗</a></article>
       </li>
         </ol>
         <canvas class="rv-can" id="rvCan" aria-hidden="true"></canvas>
       </div>
     </div>
-    <div class="tix rv-tix" id="rvTix" aria-live="polite"><small>Next stop</small><b id="nextStop">KV2 Jaipur</b><span class="dots8" id="dots8"></span></div>
+    <div class="tix rv-tix" id="rvTix" aria-live="polite"><small>Next stop</small><b id="nextStop">KV Sawai Madhopur</b><span class="dots8" id="dots8"></span></div>
   </section>
 </main>
 
@@ -534,8 +623,10 @@ figure{margin:0}
       <p>For the past <b>4+ years</b>, I've designed SaaS and D2C products used by <b>50,000+ users</b>, from data-heavy dashboards at iRasus Technologies, where a redesign lifted daily active users by 15%, to a QuickBooks automation platform at Dancing Numbers.</p>
       <a class="ybtn" href="https://himanshijain.in/assets/Himanshi_Jain_CV.pdf">Resume</a>
       <p>I believe good design shouldn't shout. It should whisper. The best interfaces get out of the way, so people can simply get their work done.</p>
+      <h2>My stack<span class="red">.</span></h2>
+      <ul class="stack" aria-label="Tools I use"><li title="Figma"><span class="sr">Figma</span><svg viewBox="-14 -14 28 28" aria-hidden="true"><rect x="-14" y="-14" width="28" height="28" rx="6.5" fill="#1e1e1e"/><g transform="translate(-5.6,-8.4) scale(.295)"><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></g></svg></li><li title="Adobe Illustrator"><span class="sr">Adobe Illustrator</span><svg viewBox="0 .3 24 23.4" aria-hidden="true"><rect x="3" y="4" width="18" height="16" fill="#ff9a00"/><path fill="#330000" d="M10.53 10.73c-.1-.31-.19-.61-.29-.92-.1-.31-.19-.6-.27-.89-.08-.28-.15-.54-.22-.78h-.02c-.09.43-.2.86-.34 1.29-.15.48-.3.98-.46 1.48-.14.51-.29.98-.44 1.4h2.54c-.06-.211-.14-.46-.23-.721-.09-.269-.18-.559-.27-.859zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zM14.7 16.83h-2.091c-.069.01-.139-.04-.159-.11l-.82-2.38H7.91l-.76 2.35c-.02.09-.1.15-.19.141H5.08c-.11 0-.14-.061-.11-.18L8.19 7.38c.03-.1.06-.21.1-.33.04-.21.06-.43.06-.65-.01-.05.03-.1.08-.11h2.59c.08 0 .12.03.13.08l3.65 10.3c.03.109 0 .16-.1.16zm3.4-.15c0 .11-.039.16-.129.16H16.01c-.1 0-.15-.061-.15-.16v-7.7c0-.1.041-.14.131-.14h1.98c.09 0 .129.05.129.14v7.7zm-.209-9.03c-.231.24-.571.37-.911.35-.33.01-.65-.12-.891-.35-.23-.25-.35-.58-.34-.92-.01-.34.12-.66.359-.89.242-.23.562-.35.892-.35.391 0 .689.12.91.35.22.24.34.56.33.89.01.34-.11.67-.349.92z"/></svg></li><li title="Adobe Photoshop"><span class="sr">Adobe Photoshop</span><svg viewBox="0 .3 24 23.4" aria-hidden="true"><rect x="3" y="4" width="18" height="16" fill="#31a8ff"/><path fill="#001e36" d="M9.85 8.42c-.37-.15-.77-.21-1.18-.2-.26 0-.49 0-.68.01-.2-.01-.34 0-.41.01v3.36c.14.01.27.02.39.02h.53c.39 0 .78-.06 1.15-.18.32-.09.6-.28.82-.53.21-.25.31-.59.31-1.03.01-.31-.07-.62-.23-.89-.17-.26-.41-.46-.7-.57zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.899c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.391 11.65c-.399.56-.959.98-1.609 1.22-.68.25-1.43.34-2.25.34-.24 0-.4 0-.5-.01s-.24-.01-.43-.01v3.209c.01.07-.04.131-.11.141H5.52c-.08 0-.12-.041-.12-.131V6.42c0-.07.03-.11.1-.11.17 0 .33 0 .56-.01.24-.01.49-.01.76-.02s.56-.01.87-.02c.31-.01.61-.01.91-.01.82 0 1.5.1 2.06.31.5.17.96.45 1.34.82.32.32.57.71.73 1.14.149.42.229.85.229 1.3.001.86-.199 1.57-.6 2.13zm7.091 3.89c-.28.4-.671.709-1.12.891-.49.209-1.09.318-1.811.318-.459 0-.91-.039-1.359-.129-.35-.061-.7-.17-1.02-.32-.07-.039-.121-.109-.111-.189v-1.74c0-.029.011-.07.041-.09.029-.02.06-.01.09.01.39.23.8.391 1.24.49.379.1.779.15 1.18.15.38 0 .65-.051.83-.141.16-.07.27-.24.27-.42 0-.141-.08-.27-.24-.4-.16-.129-.489-.279-.979-.471-.51-.18-.979-.42-1.42-.719-.31-.221-.569-.51-.761-.85-.159-.32-.239-.67-.229-1.021 0-.43.12-.84.341-1.21.25-.4.619-.72 1.049-.92.469-.239 1.059-.349 1.769-.349.41 0 .83.03 1.24.09.3.04.59.12.86.23.039.01.08.05.1.09.01.04.02.08.02.12v1.63c0 .04-.02.08-.05.1-.09.02-.14.02-.18 0-.3-.16-.62-.27-.96-.34-.37-.08-.74-.13-1.12-.13-.2-.01-.41.02-.601.07-.129.03-.24.1-.31.2-.05.08-.08.18-.08.27s.04.18.101.26c.09.11.209.2.34.27.229.12.47.23.709.33.541.18 1.061.43 1.541.73.33.209.6.49.789.83.16.318.24.67.23 1.029.011.471-.129.94-.389 1.331z"/></svg></li><li title="Medium"><span class="sr">Medium</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" fill="#fff"/><path fill="#000" d="M4.21 0A4.201 4.201 0 0 0 0 4.21v15.58A4.201 4.201 0 0 0 4.21 24h15.58A4.201 4.201 0 0 0 24 19.79v-1.093c-.137.013-.278.02-.422.02-2.577 0-4.027-2.146-4.09-4.832a7.592 7.592 0 0 1 .022-.708c.093-1.186.475-2.241 1.105-3.022a3.885 3.885 0 0 1 1.395-1.1c.468-.237 1.127-.367 1.664-.367h.023c.101 0 .202.004.303.01V4.211A4.201 4.201 0 0 0 19.79 0Zm.198 5.583h4.165l3.588 8.435 3.59-8.435h3.864v.146l-.019.004c-.705.16-1.063.397-1.063 1.254h-.003l.003 10.274c.06.676.424.885 1.063 1.03l.02.004v.145h-4.923v-.145l.019-.005c.639-.144.994-.353 1.054-1.03V7.267l-4.745 11.15h-.261L6.15 7.569v9.445c0 .857.358 1.094 1.063 1.253l.02.004v.147H4.405v-.147l.019-.004c.705-.16 1.065-.397 1.065-1.253V6.987c0-.857-.358-1.094-1.064-1.254l-.018-.004zm19.25 3.668c-1.086.023-1.733 1.323-1.813 3.124H24V9.298a1.378 1.378 0 0 0-.342-.047Zm-1.862 3.632c-.1 1.756.86 3.239 2.204 3.634v-3.634z"/></svg></li><li title="Claude"><span class="sr">Claude</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5.4" fill="#f0eee6"/><path transform="translate(4.2 4.2) scale(.65)" fill="#d97757" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></li><li title="ChatGPT"><span class="sr">ChatGPT</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5.4" fill="#000000"/><path transform="translate(4.2 4.2) scale(.65)" fill="#ffffff" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></li><li title="Gemini"><span class="sr">Gemini</span><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="gmG2" x1="0" y1="24" x2="24" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1c7dff"/><stop offset=".5" stop-color="#7b6cf6"/><stop offset="1" stop-color="#c06ce0"/></linearGradient></defs><rect width="24" height="24" rx="5.4" fill="#ffffff"/><path transform="translate(4.2 4.2) scale(.65)" fill="url(#gmG2)" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg></li><li title="Adobe XD"><span class="sr">Adobe XD</span><svg viewBox="0 .3 24 23.4" aria-hidden="true"><rect x="3" y="4" width="18" height="16" fill="#ff61f6"/><path fill="#470137" d="M4.25.3C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3Zm14.07 5.13h2.03c.05-.01.09.03.1.07v9.54c0 .18.01.38.02.6.02.21.03.41.04.58 0 .07-.03.13-.1.16-.52.22-1.07.38-1.63.48-.51.09-1.02.14-1.54.14-.74.01-1.48-.14-2.15-.45-.63-.29-1.15-.77-1.51-1.36-.37-.61-.55-1.37-.55-2.28a4.107 4.107 0 0 1 2.14-3.66c.7-.39 1.54-.58 2.53-.58.05 0 .12 0 .21.01s.19.01.31.02V5.54c0-.07.03-.11.1-.11zM3.68 6.3h2.27c.05 0 .1.01.14.02.04.02.07.05.1.09.19.43.41.86.64 1.29.24.43.47.85.72 1.27.24.42.46.84.67 1.27h.02c.21-.44.43-.87.65-1.29.22-.42.45-.84.68-1.26.23-.42.45-.85.67-1.26.01-.04.03-.08.06-.1a.19.19 0 0 1 .13-.02h2.11c.05-.01.1.02.11.07.01.01-.01.05-.03.07l-3 4.95 3.2 5.25c.02.04.03.08.02.12-.01.04-.05.01-.11.02h-2.29c-.16 0-.27-.01-.34-.11-.21-.42-.43-.83-.64-1.25-.21-.41-.44-.83-.68-1.26-.24-.43-.48-.86-.72-1.3h-.02c-.21.43-.44.86-.67 1.29-.23.43-.46.86-.68 1.28-.23.42-.46.85-.69 1.26-.04.1-.12.11-.23.11h-2.2c-.04 0-.07.02-.07-.03a.14.14 0 0 1 .02-.11l3.11-5.1L3.6 6.44c-.03-.04-.04-.08-.02-.1.02-.03.06-.04.1-.04zm13.94 4.23c-.39 0-.78.08-1.13.26-.34.17-.63.42-.85.74-.22.32-.33.75-.33 1.27-.01.35.05.7.17 1.03.1.27.25.51.45.71.19.18.42.32.68.4.27.09.55.13.83.13.15 0 .29-.01.42-.02.13.01.24-.01.36-.05v-4.4c-.09-.02-.18-.04-.27-.05-.11-.01-.22-.02-.33-.02Z"/></svg></li></ul>
       <h2>Off the clock<span class="red">.</span></h2>
-      <a class="pinkbtn" href="#life" style="margin-top:20px">Explore life and all <span aria-hidden="true">↗</span></a>
+      <a class="pinkbtn" href="#life" style="margin-top:20px">See my journey <span aria-hidden="true">↗</span></a>
       <p>When I'm not designing product screens, you might find me:</p>
       <ul>
         <li>Building brand identities and logos.</li>
@@ -563,14 +654,35 @@ figure{margin:0}
     </div>
   </div>
 </section>
+<div class="kw-ov" id="ltOv" hidden>
+  <div class="kw-modal" role="dialog" aria-modal="true" aria-labelledby="ltTitle">
+    <button class="kw-x" type="button" id="ltClose" aria-label="Close">×</button>
+    <form id="ltForm" novalidate>
+      <p class="kw-tag">Let's talk</p>
+      <h3 id="ltTitle">Say hello. I'd love to hear from you.</h3>
+      <label>Your name<input name="n" required autocomplete="name" placeholder="Your full name"></label>
+      <label>Your email<input name="e" type="email" required autocomplete="email" placeholder="you@company.com"></label>
+      <fieldset class="lt-chips"><legend>Why are you reaching out?</legend>
+        <label><input type="radio" name="w" value="A full-time role" checked><span>A full-time role</span></label>
+        <label><input type="radio" name="w" value="A freelance project"><span>A freelance project</span></label>
+        <label><input type="radio" name="w" value="A collaboration"><span>A collaboration</span></label>
+        <label><input type="radio" name="w" value="Just saying hi"><span>Just saying hi</span></label>
+      </fieldset>
+      <label><span>Tell me a bit more <small class="lt-opt">(optional)</small></span><textarea name="m" rows="4" placeholder="The role, the project, or what's on your mind"></textarea></label>
+      <p class="kw-err" id="ltErr" hidden>Please add your name and a valid email.</p>
+      <div class="send-row"><button class="kw-send" type="submit" value="mail">Send by email <span aria-hidden="true">↗</span></button><button class="wa-send" type="submit" value="wa"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg> WhatsApp</button></div>
+      <p class="kw-note">Send it by email to himanshijain053@gmail.com, or on WhatsApp to +91 70147 44297.</p>
+    </form>
+  </div>
+</div>
 <footer class="foot"><div class="wrap"><span>Designed by Himanshi Jain · Gurugram, India</span><a href="#top">Back to top ↑</a></div></footer>
 
 <script>
 {
 const P=[
-{id:"dancing-numbers",img:"work-dancing-numbers.webp",c:"var(--blue)",title:"Dancing Numbers",short:"A SaaS website rebuilt around three audiences.",tags:"SaaS · Website redesign",line:"Rebuilding a QuickBooks automation site around the three kinds of people who buy it.",link:"https://www.dancingnumbers.com/",
+{id:"dancing-numbers",img:"work-dancing-numbers.webp",c:"var(--blue)",title:"Dancing Numbers",short:"Migration, automation and integrations, clear in one scroll.",tags:"SaaS · Website redesign",line:"Redesigning a QuickBooks platform's website so every kind of buyer finds their service, and their proof, fast.",link:"https://www.dancingnumbers.com/",
 thumb:'<div class="ui"><div class="bar"><i></i><i></i><i></i></div><div class="tabs"><span>Accountants</span><span>Small business</span><span>E-commerce</span></div><div class="h">QuickBooks automation, done for you</div><span class="b">Start free trial</span> <span class="b o">Book a demo</span></div>',
-stats:[["50,000+","users of the product"],["10M+","transactions processed"],["5 → 3","navigation sections"]],
+stats:[["50,000+","active users"],["16,000+","migrations completed"],["60+","app integrations"]],
 role:"Primary UI/UX designer: audit, information architecture, homepage and page design.",
 problem:"The site had grown into five deeply nested menus. Accountants, small business owners and e-commerce sellers all landed on the same story and had to dig for the part meant for them, and the free trial and demo were easy to miss.",
 process:["Audited the key journeys and ran a heuristic evaluation of the existing site.","Rebuilt the information architecture around three audiences: accountants, small business owners and e-commerce businesses.","Redesigned the homepage so each audience finds its own path in the first screen.","Gave the free trial and demo calls to action a clear, repeated place on every key page."],
@@ -613,16 +725,18 @@ outcome:"Visitors can go straight from the problem they have to the service that
 ];
 
 const D={
-"dancing-numbers":{platform:"Marketing website",audience:"Accountants, small businesses and e-commerce sellers in the US and Canada",
-overview:"Dancing Numbers is a QuickBooks automation product. It lets people import, export and delete data in bulk, and connects QuickBooks to other tools. More than 50,000 people use it, and it has processed over 10 million transactions. As the primary designer, I rebuilt the company website so each kind of customer could quickly see how the product helps them.",
-challenge:"The website had grown into five deeply nested menus. Accountants, small business owners and e-commerce sellers all landed on the same generic story and had to dig for the part meant for them. The free trial and demo, the two actions that matter most, were easy to miss.",
-roles:["Audit of key journeys and a heuristic evaluation","Information architecture and navigation","Homepage and key page design","Figma component library for consistent pages","Design QA with the development team"],
-steps:[["Audit","Walked through the key journeys and ran a heuristic evaluation to find where people got lost."],["Restructure","Rebuilt the information architecture around three audiences and cut five nested menus down to three sections."],["Design","Designed a homepage that says what the product does in one line, then proves it."],["Ship","Built pages from a shared component library and checked every page in design QA."]],
-decisions:[["Say what it does in one line","The hero names the job, a bulk importer, exporter and deleter for QuickBooks, and a diagram shows Excel, CSV and Google Sheets flowing into QuickBooks Online and Desktop. Free trial and demo sit side by side.","shots/dn-1.webp","Homepage hero"],
-["Lead with proof","Right after the hero, a band of numbers (50,000+ active users, 10 million+ transactions, 100,000+ hours saved) answers the question every new visitor has: can I trust this?","shots/dn-2.webp","Proof band"],
-["Three solutions, one clear grid","Bulk operations, custom integrations and conversions each get a card with three plain benefits and their own call to action, so nobody has to read a wall of text.","shots/dn-3.webp","Core solutions"],
-["Speak to each audience","Accountants, small business owners and e-commerce sellers each get their own column showing how they would use bulk import, export and delete.","shots/dn-4.webp","How businesses use Dancing Numbers"]],
-outcome:"Navigation went from five deeply nested menus to three clear sections. Every audience now sees itself on the homepage, and the trial and demo are always one click away."},
+"dancing-numbers":{platform:"Marketing website",audience:"Accountants, small businesses, e-commerce sellers and mid-market finance teams in the US and Canada",
+overview:"Dancing Numbers is a QuickBooks platform that does three things: migrates data from 50+ accounting systems into QuickBooks, imports, exports and deletes data in bulk, and connects QuickBooks to 60+ business apps. It's used by 50,000+ people and has completed 16,000+ migrations. As the primary designer, I redesigned the website so each buyer finds the right service and the proof behind it in one scroll.",
+challenge:"The product had grown from a bulk import tool into three services, but the site still told one story. Accountants, small businesses, e-commerce sellers and enterprise teams all landed on the same page and had to dig for the part meant for them. The proof that builds trust, ratings, migration results and usage numbers, was scattered or missing.",
+roles:["Audit of key journeys and a heuristic evaluation","Information architecture around three services and four audiences","Homepage and service section design","Figma component library for consistent pages","Design QA with the development team"],
+steps:[["Audit","Walked the key journeys and found where buyers got lost or lost trust."],["Restructure","Organised the site around three services: migration, automation and integrations."],["Design","Built a homepage that says what the platform does in one line, then proves it section by section."],["Ship","Built pages from a shared component library and checked each one in design QA."]],
+decisions:[["One line, one diagram","The hero says it plainly: end-to-end QuickBooks data migration and automation. A diagram shows Excel, e-commerce, bank and cloud data flowing through Dancing Numbers into QuickBooks, with a free trial and a migration consultation side by side.","shots/dn-1.webp","Homepage hero"],
+["Proof right after the promise","A dark stats band follows the hero: 50,000+ active users, 10M+ transactions, 16,000+ migrations, 60+ integrations and 100K+ hours saved.","shots/dn-2.webp","Platform statistics"],
+["Three services, three clear cards","Migration, the data automation tool and integrations each get a colour-coded card with plain benefits and one call to action, so buyers pick their path at a glance.","shots/dn-3.webp","Core services"],
+["Show the tool working","The automation deep dive shows the real flow, upload, map fields, preview and validate, then import, next to features like field mapping, validation and one-click rollback.","shots/dn-4.webp","Data automation deep dive"],
+["Speak to every buyer","Accountants, small businesses, e-commerce stores and enterprise teams each get a card in their own words, with their own next step and starting price.","shots/dn-5.webp","Built for every QuickBooks user"],
+["Make migration feel safe","A dark section lists 50+ supported platforms and real results, like 80% lower costs moving from NetSuite, so switching to QuickBooks feels proven, not risky.","shots/dn-6.webp","Migration and conversion service"]],
+outcome:"Buyers now see the platform's three services in the first scroll, with proof at every step: usage numbers, verified ratings and real migration results. Every audience has its own path, and the free trial and migration consultation are always one click away."},
 "sleepsia":{platform:"Shopify store, mobile-first",audience:"Indian shoppers with sleep and pain concerns, mostly arriving on their phones",
 overview:"Sleepsia is a Gurgaon-based D2C brand selling memory foam pillows, bedsheets and sleep accessories. It sells on 14+ platforms, including Amazon, Flipkart and Blinkit, so its own store has to give people a reason to buy direct.",
 challenge:"Shoppers usually arrive with a problem, like neck pain or back pain, but the store was organised by product type. The proof that builds trust, reviews, doctor recommendations and materials, sat far down the page, out of sight on mobile.",
@@ -817,7 +931,7 @@ decisions:[["A clear promise up front","The hero offers Learn More and Browse Pr
 outcome:"A clean real estate landing page that puts properties first and builds trust as you scroll."}
 };
 document.getElementById('more2').innerHTML=BP.map(card).join('');
-const caseHTML=(p,i,L=P)=>{const n=L[(i+1)%L.length],d=BD[p.id]||D[p.id],bk=L===BP?'<a class="back" href="#beyond">← Beyond product design</a>':'<a class="back" href="#work">← All work</a>';return `<div class="wrap">
+const caseHTML=(p,i,L=P)=>{const n=L[(i+1)%L.length],d=BD[p.id]||D[p.id],bk=L===BP?'<a class="back" href="#beyond">← Side Projects</a>':'<a class="back" href="#work">← All work</a>';return `<div class="wrap">
 ${bk}
 <p class="kick">${p.tags}</p><h1>${p.title}<span class="red">.</span></h1><p class="intro mute">${p.line}</p>
 <dl class="meta"><div><dt>Role</dt><dd>${p.role.replace(/\.$/,'')}</dd></div><div><dt>Platform</dt><dd>${d.platform}</dd></div><div><dt>Audience</dt><dd>${d.audience}</dd></div><div><dt>${p.lk||'Live site'}</dt><dd><a class="ul" href="${p.link}" target="_blank" rel="noopener">${p.lt||p.link.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'')} ↗</a></dd></div></dl>
@@ -884,11 +998,17 @@ let smoke=[],cur=-1,tgt=0,last=0,lastPuff=0,run=false,origin=[0,0];
 const tree=(x,y,s=1)=>[Cy(x,y,2.4*s,4,10*s,'#8b5a2b'),Cy(x,y,12*s,12*s,22*s,'#3fa564',{rfn:ball})];
 const lawn=(c='#bfe3c6',w=176,d=122)=>Bx(0,0,w,d,0,5,c,{r:16});
 const SC=[
+ // 0 KV Sawai Madhopur: first school, with a swing and a slide
+ [lawn('#c9e8b9'),Bx(-18,-18,104,44,5,30,'#f3d9a4',{win:'#6fb3c0',fl:12}),Bx(-18,-18,110,50,35,4,'#2f6fb3',{r:2}),Bx(-18,6,20,8,5,16,'#8a0f0f'),
+  Bx(-18,-18,26,26,39,10,'#2f6fb3',{wfn:t=>1-t*.9,dfn:t=>1-t*.9}),
+  Bx(46,30,2.5,2.5,5,30,'#545966'),Bx(74,30,2.5,2.5,5,30,'#545966'),Bx(60,30,31,3,35,3,'#545966'),Bx(60,30,1,1,19,16,'#545966'),Bx(60,30,12,6,16,3,'#ff8f4a'),
+  Bx(56,-28,6,14,5,22,'#ffd23f'),Bx(68,-28,26,10,5,20,'#f6a8c9',{wfn:t=>1-t*.75,r:2}),...tree(-74,36,.85),...tree(-60,-46,.7)],
+
  // 1 KV2 Jaipur: school with tower, tricolour and a school bus
  [lawn(),Bx(0,-14,138,46,5,34,'#f6e7c8',{win:'#6fb3c0',fl:13}),Bx(0,-14,144,52,39,4,'#c0392b',{r:2}),
   Bx(0,-14,32,32,5,54,'#f6e7c8',{win:'#6fb3c0',fl:13}),Bx(0,-14,38,38,59,16,'#c0392b',{wfn:t=>1-t*.95,dfn:t=>1-t*.95}),
   Bx(0,14,24,10,5,18,'#8a0f0f'),Bx(58,40,3,3,5,66,'#545966'),Bx(69,40,20,2,59,4,'#ff9933'),Bx(69,40,20,2,55,4,'#ffffff'),Bx(69,40,20,2,51,4,'#138808'),
-  Bx(-34,42,38,17,7,13,'#ffd23f',{win:NV,fl:13,dash:[5,3],r:3}),...wheels([-46,-22]).map(w=>({...w,y:w.y>0?50:34,z:5,h:7})),...tree(-74,32),...tree(-62,-48,.8)],
+  Bx(-40,42,34,24,5,16,'#3fa564',{dfn:t=>1-t*.96}),Bx(-40,42,3,25,5,16,'#2a7f43',{dfn:t=>1-t*.96}),Cy(-12,46,4,5,4,'#8b5a2b'),Cy(-12,46,3,9,8,'#ff8f4a',{rfn:t=>1-t*.85}),...tree(-74,32),...tree(-62,-48,.8)],
  // 2 Subodh College: pink-city college with portico and dome
  [lawn('#ead9c6'),Bx(0,-16,132,48,5,32,'#e8907a',{win:'#fff1e6',fl:11}),...[-3,-2,-1,0,1,2,3].map(i=>Cy(i*16,17,3.5,5,28,'#fff1e6')),
   Bx(0,17,120,16,33,4,'#fff1e6'),Bx(0,17,64,16,37,11,'#e8907a',{wfn:t=>1-t*.9}),Cy(0,-16,17,37,9,'#fff1e6',{win:'#e8907a',fl:9,dash:[3,3]}),
@@ -923,7 +1043,7 @@ const SC=[
   Bx(30,-34,96,5,113,5,'#ffd23f'),Bx(84,-34,12,9,107,7,NV),Bx(6,-34,1.2,1.2,72,41,NV),Bx(6,-34,14,11,62,10,'#8a0f0f',{r:2}),
   Cy(-66,40,6,5,13,'#ff8f4a',{rfn:t=>1-t*.8}),Cy(-50,46,6,5,13,'#ff8f4a',{rfn:t=>1-t*.8})]
 ].map(prep);
-const INFO=[["Kendriya Vidyalaya No. 2","School · Class 1 to 12"],["SS Jain Subodh PG College","BCA · CGPA 8.6"],["iRasus Technologies","EV tech · first job"],["UI/UX Junction","Change of line · 10+ products"],["SS Jain Subodh PG College","MCA · CGPA 9.4"],["Dancing Numbers","Gurugram · 50,000+ users"],["Google UX Design","Certificate · Dec 2024"],["Your company?","Under construction · let's build"]];
+const INFO=[["Kendriya Vidyalaya","Sawai Madhopur · Class 1 to 7"],["Kendriya Vidyalaya No. 2","Jaipur · Class 8 to 12"],["SS Jain Subodh PG College","BCA · CGPA 8.6"],["iRasus Technologies","EV tech · first job"],["UI/UX Junction","Change of line · 10+ products"],["SS Jain Subodh PG College","MCA · CGPA 9.4"],["Dancing Numbers","Gurugram · 50,000+ users"],["Google UX Design","Certificate · Dec 2024"],["Your company?","Under construction · let's build"]];
 const BL=sts.map((st,i)=>{const el=document.createElement('div');el.className='vb';el.setAttribute('aria-hidden','true');
  el.innerHTML=`<canvas></canvas><p class="vb-tag"><b>${INFO[i][0]}</b><span>${INFO[i][1]}</span></p>`;
  return {el,c:el.querySelector('canvas'),ps:SC[i],g:0,go:0,ang:-.55,dirty:true,i}});
@@ -998,7 +1118,80 @@ const frame=now=>{const dt=Math.min(.05,(now-(last||now))/1000);last=now;
  const sr=sec.getBoundingClientRect();if(sr.bottom>0&&sr.top<innerHeight)requestAnimationFrame(frame);else{run=false;last=0}};
 const kick=()=>{if(run||!pts.length)return;run=true;last=0;requestAnimationFrame(frame)};
 addEventListener('scroll',tick,{passive:true});addEventListener('resize',lay);av.onload=kick;window.__rvLay=lay;lay()}
+
+/* Messages: direct delivery via Web3Forms when W3F_KEY is set (works once the site is on its own domain), else the visitor's email app, or WhatsApp. */
+const W3F_KEY='',HJ_MAIL='himanshijain053@gmail.com',HJ_WA='917014744297';
+const hjOpen=u=>{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
+window.hjSend=async(via,subject,body,from)=>{
+ if(via==='wa'){hjOpen('https://wa.me/'+HJ_WA+'?text='+encodeURIComponent(subject+'\n\n'+body));return 'wa'}
+ if(W3F_KEY){try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3F_KEY,subject,name:from.name,email:from.email||undefined,message:body})});const j=await r.json();if(j.success)return 'direct'}catch(_){}}
+ hjOpen('mailto:'+HJ_MAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body));return 'mail'};
+window.hjDoneText=(how,who)=>how==='direct'?`It's been sent straight to Himanshi's inbox.`:how==='wa'?`WhatsApp should open with your message ready. Just hit send.`:`Your email app should open with ${who} ready to send. Just hit send.`;
+
+{/* Testimonials: [quote, name, role, stars, topic, number] */
+const T=[["Himanshi has a great ability to turn complex requirements into simple, intuitive experiences. Her attention to detail and understanding of user needs really stand out. She brings clarity to every design challenge she takes on.","","Product Manager / Team Lead",0,"Product thinking","01"],
+["Working with Himanshi has been a great experience. She understands both the design and development perspectives, which makes collaboration so much smoother. Her designs are thoughtful, practical, and always consider the end user.","","Developer / Engineering Teammate",0,"Collaboration","02"],
+["Himanshi brings structure to complexity. Her work on dashboards and product experiences shows a strong understanding of information hierarchy, usability, and visual consistency. She always looks beyond how a product looks and focuses on how it works.","","Senior Designer / Design Lead",0,"SaaS & UX","03"],
+["What I appreciate most about Himanshi is her curiosity and willingness to explore new ideas. Whether it's product interfaces, branding, or visual storytelling, she brings creativity, ownership, and a thoughtful approach to her work.","","Manager / Project Collaborator",0,"Creativity & ownership","04"]];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ini=n=>esc(String(n||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase());
+const cardH=(t,badge,id)=>`<figure class="kw-card">${badge?`<span class="kw-badge${badge==='Yours'?' new':''}">${esc(badge)}</span>`:''}${id&&canMod?`<button class="kw-del" type="button" data-id="${esc(id)}" aria-label="Remove this review">Remove</button>`:''}<span class="qm" aria-hidden="true">“</span>${t[3]?`<span class="kw-st" aria-label="${t[3]} out of 5">${'★'.repeat(Math.max(1,Math.min(5,+t[3]||0)))}</span>`:''}<blockquote>${esc(t[0])}</blockquote><figcaption class="kw-who"><span class="kw-av" aria-hidden="true">${t[1]?ini(t[1]):'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="8.2" r="4" fill="currentColor"/><path d="M4.5 20.5c0-4.1 3.4-7 7.5-7s7.5 2.9 7.5 7" fill="currentColor"/></svg>'}</span><span>${t[1]?`<b>${esc(t[1])}</b>${t[2]?`<small>${esc(t[2])}</small>`:''}`:`<b>${esc(t[2])}</b>`}</span></figcaption></figure>`;
+let mine=[];try{mine=JSON.parse(localStorage.getItem('hjReviews')||'[]')}catch(_){}
+let live=[],db=null,canMod=false;
+const list=document.getElementById('kwList');
+const pv=document.getElementById('kwPrev'),nx=document.getElementById('kwNext');
+const step=()=>{const c=list.querySelector('.kw-card');return c?c.offsetWidth+20:300};
+pv.addEventListener('click',()=>list.scrollBy({left:-step(),behavior:'smooth'}));nx.addEventListener('click',()=>list.scrollBy({left:step(),behavior:'smooth'}));
+const liveKeys=new Set();
+const render=()=>{liveKeys.clear();live.forEach(r=>liveKeys.add((r.n+'|'+r.q).toLowerCase()));
+ const mineShown=mine.filter(t=>!liveKeys.has((t[1]+'|'+t[0]).toLowerCase()));
+ list.innerHTML=mineShown.map(t=>cardH(t,'Yours')).join('')+live.map(r=>cardH([r.q,r.n,r.r,r.s],'',r.id)).join('')+T.map(t=>cardH(t,t[4])).join('');};
+render();
+list.addEventListener('click',async e=>{const b=e.target.closest('.kw-del');if(!b||!db)return;
+ if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='Tap again to remove';return}
+ b.disabled=true;try{await db.collection('reviews').doc(b.dataset.id).delete()}catch(_){b.textContent='Could not remove';}});
+(async()=>{try{db=await claude.use('db')}catch(_){db=null}if(!db)return;
+ try{const u=await claude.use('user');canMod=u?!!(await u.canEdit()):false}catch(_){canMod=false}
+ db.collection('reviews').orderBy('at','desc').limit(100).onSnapshot(snap=>{
+  live=snap.docs.map(d=>{const x=d.data()||{};return {id:d.id,q:String(x.q||''),n:String(x.n||''),r:String(x.r||''),s:+x.s||0}}).filter(r=>r.q&&r.n);render()},()=>{});})();
+const ov=document.getElementById('kwOv'),f=document.getElementById('kwForm'),formHTML=f.innerHTML;let rating=0,last=null;
+const wire=()=>{const sg=f.querySelector('.kw-stars span');rating=0;
+ sg.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" role="radio" aria-checked="false" aria-label="${i} star${i>1?'s':''}" data-v="${i}">★</button>`).join('');
+ const paint=v=>sg.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',+b.dataset.v<=v);b.setAttribute('aria-checked',+b.dataset.v===rating)});
+ sg.addEventListener('click',e=>{const b=e.target.closest('button');if(b){rating=+b.dataset.v;paint(rating)}});
+ sg.addEventListener('mouseover',e=>{const b=e.target.closest('button');if(b)paint(+b.dataset.v)});sg.addEventListener('mouseleave',()=>paint(rating))};
+const open=()=>{last=document.activeElement;f.innerHTML=formHTML;wire();ov.hidden=false;document.body.style.overflow='hidden';setTimeout(()=>f.querySelector('input').focus(),50)};
+const close=()=>{ov.hidden=true;document.body.style.overflow='';last&&last.focus()};
+document.getElementById('kwOpen').addEventListener('click',open);document.getElementById('kwClose').addEventListener('click',close);
+ov.addEventListener('click',e=>{if(e.target===ov)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close()});
+f.addEventListener('submit',async e=>{e.preventDefault();const d=new FormData(f),n=(d.get('n')||'').trim(),q=(d.get('q')||'').trim(),r=(d.get('r')||'').trim();
+ if(!n||!q){f.querySelector('#kwErr').hidden=false;return}
+ const btn=f.querySelector('.kw-send');btn.disabled=true;btn.textContent='Submitting…';
+ const role=r||d.get('w');let posted=false;
+ if(db){try{await db.collection('reviews').add({q:q.slice(0,1200),n:n.slice(0,80),r:role.slice(0,120),w:d.get('w'),s:rating,at:Date.now()});posted=true}catch(_){posted=false}}
+ const first=esc(n.split(' ')[0]);
+ if(posted){f.innerHTML=`<div class="kw-done"><p class="kw-tag">Posted</p><h3>Thank you, ${first}!</h3><p>Your review is now live in Kind words for everyone to see.</p><button class="kw-send" type="button" id="kwDone">Close</button></div>`;
+  f.querySelector('#kwDone').addEventListener('click',close);list.scrollLeft=0;return}
+ const t=[q,n,role,rating];mine.unshift(t);try{localStorage.setItem('hjReviews',JSON.stringify(mine))}catch(_){}render();list.scrollLeft=0;
+ const subject='Review for Himanshi from '+n,body=`${q}\n\n— ${n}${r?', '+r:''}\nWorked together as: ${d.get('w')}${rating?'\nRating: '+rating+'/5':''}`;
+ f.innerHTML=`<div class="kw-done"><p class="kw-tag">Thank you</p><h3>Your review is in, ${first}.</h3><p>It's showing at the front of Kind words on your screen. One last tap sends it to Himanshi so she can make it live for everyone:</p><div class="send-row"><button class="kw-send" type="button" data-via="mail">Send by email <span aria-hidden="true">↗</span></button><button class="wa-send" type="button" data-via="wa"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg> WhatsApp</button></div><p class="kw-note" id="kwSent" hidden></p></div>`;
+ f.querySelectorAll('[data-via]').forEach(b=>b.addEventListener('click',async()=>{const how=await hjSend(b.dataset.via,subject,body,{name:n});const p=f.querySelector('#kwSent');p.hidden=false;p.textContent=hjDoneText(how,'your review')}));});}
+
+{const ov=document.getElementById('ltOv'),f=document.getElementById('ltForm'),formHTML=f.innerHTML;let last=null;
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const close=()=>{ov.hidden=true;document.body.style.overflow='';last&&last.focus()};
+const open=e=>{e.preventDefault();last=document.activeElement;f.innerHTML=formHTML;ov.hidden=false;document.body.style.overflow='hidden';setTimeout(()=>f.querySelector('input').focus(),50)};
+document.querySelectorAll('a[href="#contact"]').forEach(a=>{if(/talk/i.test(a.textContent))a.addEventListener('click',open)});
+document.getElementById('ltClose').addEventListener('click',close);ov.addEventListener('click',e=>{if(e.target===ov)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close()});
+f.addEventListener('submit',async e=>{e.preventDefault();const d=new FormData(f),n=(d.get('n')||'').trim(),em=(d.get('e')||'').trim(),w=d.get('w'),m=(d.get('m')||'').trim();
+ if(!n||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){f.querySelector('#ltErr').hidden=false;return}
+ const body=`Hi Himanshi,\n\nI'm reaching out about: ${w}\n\n${m?m+'\n\n':''}${n}\n${em}`;
+ const how=await hjSend(e.submitter&&e.submitter.value==='wa'?'wa':'mail',`${w} · ${n}`,body,{name:n,email:em});
+ f.innerHTML=`<div class="kw-done"><p class="kw-tag">Thank you</p><h3>Thanks, ${esc(n.split(' ')[0])}! Talk soon.</h3><p>${hjDoneText(how,'your message')} I'll get back to you at ${esc(em)}.</p><button class="kw-send" type="button" id="ltDone">Close</button></div>`;
+ f.querySelector('#ltDone').addEventListener('click',close)});}
 window.addEventListener('hashchange',show);show();
+document.querySelector('nav .logo').addEventListener('click',e=>{e.preventDefault();try{history.pushState(null,'',location.pathname+location.search)}catch(_){}show();window.scrollTo(0,0)});
 const W=["Fewer clicks, calmer minds.","Design with the build in mind.","Every state deserves a design.","If you notice the UI, I'm not done.","Data should read like a sentence."];
 let wi=0;const bud=document.getElementById('buddy'),say=document.getElementById('say');
 document.getElementById('wbtn').addEventListener('click',()=>{say.textContent=W[wi++%W.length];bud.classList.add('blink');setTimeout(()=>bud.classList.remove('blink'),160)});
